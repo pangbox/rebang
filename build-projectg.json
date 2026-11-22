@@ -2589,7 +2589,7 @@
     "tools/VC7.1/lib/msvcrt.lib",
     "tools/VC7.1/lib/oldnames.lib",
     "tools/PlatformSDK-Aug2002/lib/wininet.lib",
-    "tools/PlatformSDK-Aug2002/lib/dbghelp.lib",
+    "tools/WDK7600/lib/dbghelp.lib",
     "tools/PlatformSDK-Aug2002/lib/iphlpapi.lib",
     "tools/PlatformSDK-Aug2002/lib/msimg32.lib",
     "tools/PlatformSDK-Aug2002/lib/opengl32.lib"

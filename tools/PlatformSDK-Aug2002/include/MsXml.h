@@ -1930,7 +1930,7 @@ EXTERN_C const IID IID_IXMLDOMDocument;
             /* [retval][out] */ VARIANT_BOOL *isSuccessful) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE save( 
-            /* [in] */ VARIANT destination) = 0;
+            /* [in] */ VARIANT desination) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_validateOnParse( 
             /* [out][retval] */ VARIANT_BOOL *isValidating) = 0;
@@ -2270,7 +2270,7 @@ EXTERN_C const IID IID_IXMLDOMDocument;
         
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *save )( 
             IXMLDOMDocument * This,
-            /* [in] */ VARIANT destination);
+            /* [in] */ VARIANT desination);
         
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_validateOnParse )( 
             IXMLDOMDocument * This,
@@ -2522,8 +2522,8 @@ EXTERN_C const IID IID_IXMLDOMDocument;
 #define IXMLDOMDocument_loadXML(This,bstrXML,isSuccessful)	\
     (This)->lpVtbl -> loadXML(This,bstrXML,isSuccessful)
 
-#define IXMLDOMDocument_save(This,destination)	\
-    (This)->lpVtbl -> save(This,destination)
+#define IXMLDOMDocument_save(This,desination)	\
+    (This)->lpVtbl -> save(This,desination)
 
 #define IXMLDOMDocument_get_validateOnParse(This,isValidating)	\
     (This)->lpVtbl -> get_validateOnParse(This,isValidating)
@@ -2851,7 +2851,7 @@ void __RPC_STUB IXMLDOMDocument_loadXML_Stub(
 
 /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IXMLDOMDocument_save_Proxy( 
     IXMLDOMDocument * This,
-    /* [in] */ VARIANT destination);
+    /* [in] */ VARIANT desination);
 
 
 void __RPC_STUB IXMLDOMDocument_save_Stub(

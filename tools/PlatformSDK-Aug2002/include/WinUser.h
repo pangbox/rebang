@@ -1296,11 +1296,6 @@ GetThreadDesktop(
                                      WINSTA_EXITWINDOWS   | WINSTA_ENUMERATE       | WINSTA_READSCREEN)
 
 /*
- * Windowstation creation flags.
- */
-#define CWF_CREATE_ONLY          0x0001L
-
-/*
  * Windowstation-specific attribute flags
  */
 #define WSF_VISIBLE                 0x0001L
@@ -1310,7 +1305,7 @@ HWINSTA
 WINAPI
 CreateWindowStationA(
     IN LPCSTR              lpwinsta,
-    IN DWORD                 dwFlags,
+    IN DWORD                 dwReserved,
     IN ACCESS_MASK           dwDesiredAccess,
     IN LPSECURITY_ATTRIBUTES lpsa);
 WINUSERAPI
@@ -1318,7 +1313,7 @@ HWINSTA
 WINAPI
 CreateWindowStationW(
     IN LPCWSTR              lpwinsta,
-    IN DWORD                 dwFlags,
+    IN DWORD                 dwReserved,
     IN ACCESS_MASK           dwDesiredAccess,
     IN LPSECURITY_ATTRIBUTES lpsa);
 #ifdef UNICODE

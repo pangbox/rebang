@@ -315,6 +315,7 @@ SHSTDAPI_(void)   SHFree(void * pv);
 #define CMIC_MASK_FLAG_SEP_VDM  SEE_MASK_FLAG_SEPVDM
 #define CMIC_MASK_HASTITLE      SEE_MASK_HASTITLE
 #define CMIC_MASK_ASYNCOK       SEE_MASK_ASYNCOK
+#define CMIC_MASK_NOZONECHECKS  SEE_MASK_NOZONECHECKS
 
 #if (_WIN32_IE >= 0x0501)
 #define CMIC_MASK_SHIFT_DOWN    0x10000000
@@ -322,7 +323,6 @@ SHSTDAPI_(void)   SHFree(void * pv);
 #endif // (_WIN32_IE >= 0x501)
 #if (_WIN32_IE >= 0x0560)
 #define CMIC_MASK_FLAG_LOG_USAGE SEE_MASK_FLAG_LOG_USAGE
-#define CMIC_MASK_NOZONECHECKS  SEE_MASK_NOZONECHECKS
 #endif // (_WIN32_IE >= 0x560)
 
 
@@ -899,7 +899,7 @@ DECLARE_INTERFACE_(IShellIconOverlayIdentifier, IUnknown)
 //
 // IShellIconOverlayManager
 //
-// Used to return the icon overlay information including OverlayIndex, Image Index or Priority for an IShellFolder object.
+// Used to return the icon overlay information including OverlayIndex, Image Index or Priority for an IShellFolder object
 //
 // IShellIconOverlayManager:GetFileOverlayInfo(LPCWSTR pwszPath, DWORD dwAttrib, int * pIndex, DWORD dwflags)
 //      pwszPath        full path of the file
@@ -1097,7 +1097,7 @@ typedef struct {
     WCHAR       szwDarwinID[MAX_PATH]; // UNICODE darwin ID associated with link
 } EXP_DARWIN_LINK, *LPEXP_DARWIN_LINK;
 #define EXP_DARWIN_ID_SIG       0xA0000006
-// WARNING: (reinerf) - this has the same value as EXP_SZ_ICON_SIG?!?!?!
+// BUGBUG (reinerf) - this has the same value as EXP_SZ_ICON_SIG?!?!?!
 #define EXP_LOGO3_ID_SIG        0xA0000007
 #endif
 
@@ -2576,6 +2576,7 @@ DECLARE_INTERFACE_(IDockingWindowSite, IOleWindow)
 //
 // IDockingWindowFrame interface
 //
+//
 // [Member functions]
 //
 // IDockingWindowFrame::AddToolbar(punkSrc, pwszItem, dwReserved)
@@ -3854,7 +3855,6 @@ typedef struct _SHChangeUpdateImageIDList {
 
 SHSTDAPI_(int)  SHHandleUpdateImage( LPCITEMIDLIST pidlExtra );
 
-
 typedef struct _SHChangeProductKeyAsIDList {
     USHORT cb;
     WCHAR wszProductKey[39];
@@ -4342,13 +4342,11 @@ typedef enum RESTRICTIONS
     REST_HIDERUNASVERB              = 0x4000007C,   // hides the "Run As..." context menu item
     REST_NOTHUMBNAILCACHE           = 0x4000007D,   // disables use of the thumbnail cache
     REST_NOSTRCMPLOGICAL            = 0x4000007E,   // dont use StrCmpLogical() instead use default CompareString()
-    REST_NOPUBLISHWIZARD            = 0x4000007F,   // disables publishing wizard (WPW)
-    REST_NOONLINEPRINTSWIZARD       = 0x40000080,   // disables online prints wizard (OPW)
-    REST_NOWEBSERVICES              = 0x40000081,   // disables the web specified services for both OPW and WPW
 
     REST_ALLOWUNHASHEDWEBVIEW       = 0x40000082,   // allow the user to be promted to accept web view templates that don't already have an md5 hash in the registry
     REST_ALLOWLEGACYWEBVIEW         = 0x40000083,   // allow legacy webview template to be shown.
     REST_REVERTWEBVIEWSECURITY      = 0x40000084,   // disable added webview security measures (revert to w2k functionality).
+
     REST_INHERITCONSOLEHANDLES      = 0x40000086,   // ShellExec() will check for the current process and target process being console processes to inherit handles
 
     REST_NODISCONNECT               = 0x41000001,   // No Disconnect option in Start menu
@@ -4367,6 +4365,7 @@ SHSTDAPI_(BOOL) Win32DeleteFile(LPCWSTR pszPath);
 #define PPCF_ADDQUOTES               0x00000001        // return a quoted name if required
 #define PPCF_ADDARGUMENTS            0x00000003        // appends arguments (and wraps in quotes if required)
 #define PPCF_NODIRECTORIES           0x00000010        // don't match to directories
+#define PPCF_NORELATIVEOBJECTQUALIFY 0x00000020        // don't return fully qualified relative objects
 #define PPCF_FORCEQUALIFY            0x00000040        // qualify even non-relative names
 #define PPCF_LONGESTPOSSIBLE         0x00000080        // always find the longest possible name
 
@@ -4594,7 +4593,6 @@ typedef struct _SFVM_HELPTOPIC_DATA
 #define SFVM_GETBUTTONINFO         5    // -                  LPTBINFO
 #define SFVM_GETBUTTONS            6    // idCmdFirst,cbtnMax LPTBBUTTON
 #define SFVM_INITMENUPOPUP         7    // idCmdFirst,nIndex  hmenu
-#define SFVM_FSNOTIFY             14    // LPCITEMIDLIST*     lEvent
 #define SFVM_WINDOWCREATED        15    // hwnd               -
 #define SFVM_GETDETAILSOF         23    // iColumn            DETAILSINFO*
 #define SFVM_COLUMNCLICK          24    // iColumn            -
@@ -4615,7 +4613,6 @@ typedef struct _SFVM_HELPTOPIC_DATA
 #define SFVM_GETZONE              58    // -                  DWORD*
 #define SFVM_GETPANE              59    // Pane ID            DWORD*
 #define SFVM_GETHELPTOPIC         63    // -                  SFVM_HELPTOPIC_DATA *
-#define SFVM_GETANIMATION         68    // HINSTANCE *        WCHAR *
 // SHCreateShellFolderView struct
 typedef struct _SFV_CREATE
 {
@@ -4970,10 +4967,7 @@ typedef struct {
 
 #define SSF_SHOWALLOBJECTS          0x00000001
 #define SSF_SHOWEXTENSIONS          0x00000002
-#define SSF_HIDDENFILEEXTS          0x00000004
-#define SSF_SERVERADMINUI           0x00000004
 #define SSF_SHOWCOMPCOLOR           0x00000008
-#define SSF_SORTCOLUMNS             0x00000010
 #define SSF_SHOWSYSFILES            0x00000020
 #define SSF_DOUBLECLICKINWEBVIEW    0x00000080
 #define SSF_SHOWATTRIBCOL           0x00000100
@@ -4984,13 +4978,6 @@ typedef struct {
 #define SSF_MAPNETDRVBUTTON         0x00001000
 #define SSF_NOCONFIRMRECYCLE        0x00008000
 #define SSF_HIDEICONS               0x00004000
-#define SSF_FILTER                  0x00010000
-#define SSF_WEBVIEW                 0x00020000
-#define SSF_SHOWSUPERHIDDEN         0x00040000
-#define SSF_SEPPROCESS              0x00080000
-#define SSF_NONETCRAWLING           0x00100000
-#define SSF_STARTPANELON            0x00200000
-#define SSF_SHOWSTARTPAGE           0x00400000
 
 // SHGetSettings(LPSHELLFLAGSTATE lpss, DWORD dwMask)
 //
@@ -5254,7 +5241,9 @@ HINSTANCE WINAPI SHGetShellStyleHInstance(void);
 STDAPI_(void) PerUserInit(void);
 WINSHELLAPI BOOL    WINAPI SHRunControlPanel(LPCWSTR lpcszCmdLine, HWND hwndMsgParent);
 
+#ifndef _SHLOBJ_NO_PICKICONDLG
 WINSHELLAPI int   WINAPI PickIconDlg(HWND hwnd, LPWSTR pszIconPath, UINT cbIconPath, int *piIconIndex);
+#endif
 
 
 typedef struct tagAAMENUFILENAME

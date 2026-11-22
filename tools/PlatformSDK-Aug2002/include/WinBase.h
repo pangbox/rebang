@@ -97,7 +97,6 @@ extern "C" {
 #define EXCEPTION_INVALID_DISPOSITION       STATUS_INVALID_DISPOSITION
 #define EXCEPTION_GUARD_PAGE                STATUS_GUARD_PAGE_VIOLATION
 #define EXCEPTION_INVALID_HANDLE            STATUS_INVALID_HANDLE
-#define EXCEPTION_POSSIBLE_DEADLOCK         STATUS_POSSIBLE_DEADLOCK
 #define CONTROL_C_EXIT                      STATUS_CONTROL_C_EXIT
 #define MoveMemory RtlMoveMemory
 #define CopyMemory RtlCopyMemory
@@ -987,28 +986,18 @@ typedef struct _OFSTRUCT {
 #if defined(_M_IA64) && !defined(RC_INVOKED)
 
 #define InterlockedIncrement _InterlockedIncrement
-#define InterlockedIncrementAcquire _InterlockedIncrement_acq
-#define InterlockedIncrementRelease _InterlockedIncrement_rel
 #define InterlockedDecrement _InterlockedDecrement
-#define InterlockedDecrementAcquire _InterlockedDecrement_acq
-#define InterlockedDecrementRelease _InterlockedDecrement_rel
 #define InterlockedExchange _InterlockedExchange
 #define InterlockedExchangeAdd _InterlockedExchangeAdd
 #define InterlockedCompareExchange _InterlockedCompareExchange
-#define InterlockedCompareExchangeAcquire _InterlockedCompareExchange_acq
-#define InterlockedCompareExchangeRelease _InterlockedCompareExchange_rel
 #define InterlockedExchangePointer _InterlockedExchangePointer
 #define InterlockedCompareExchangePointer _InterlockedCompareExchangePointer
 
 #define InterlockedIncrement64 _InterlockedIncrement64
 #define InterlockedDecrement64 _InterlockedDecrement64
 #define InterlockedExchange64 _InterlockedExchange64
-#define InterlockedExchangeAcquire64 _InterlockedExchange64_acq
 #define InterlockedExchangeAdd64 _InterlockedExchangeAdd64
 #define InterlockedCompareExchange64 _InterlockedCompareExchange64
-#define InterlockedCompareExchangeAcquire64 _InterlockedCompareExchange64_acq
-#define InterlockedCompareExchangeRelease64 _InterlockedCompareExchange64_rel
-
 
 
 LONGLONG
@@ -1023,40 +1012,9 @@ InterlockedDecrement64(
     IN OUT LONGLONG volatile *Addend
     );
 
-LONG
-__cdecl
-InterlockedIncrementAcquire(
-    IN OUT LONG volatile *Addend
-    );
-
-LONG
-__cdecl
-InterlockedDecrementAcquire(
-    IN OUT LONG volatile *Addend
-    );
-
-LONG
-__cdecl
-InterlockedIncrementRelease(
-    IN OUT LONG volatile *Addend
-    );
-
-LONG
-__cdecl
-InterlockedDecrementRelease(
-    IN OUT LONG volatile *Addend
-    );
-
 LONGLONG
 __cdecl
 InterlockedExchange64(
-    IN OUT LONGLONG volatile *Target,
-    IN LONGLONG Value
-    );
-
-LONGLONG
-__cdecl
-InterlockedExchangeAcquire64(
     IN OUT LONGLONG volatile *Target,
     IN LONGLONG Value
     );
@@ -1071,22 +1029,6 @@ InterlockedExchangeAdd64(
 LONGLONG
 __cdecl
 InterlockedCompareExchange64 (
-    IN OUT LONGLONG volatile *Destination,
-    IN LONGLONG ExChange,
-    IN LONGLONG Comperand
-    );
-
-LONGLONG
-__cdecl
-InterlockedCompareExchangeAcquire64 (
-    IN OUT LONGLONG volatile *Destination,
-    IN LONGLONG ExChange,
-    IN LONGLONG Comperand
-    );
-
-LONGLONG
-__cdecl
-InterlockedCompareExchangeRelease64 (
     IN OUT LONGLONG volatile *Destination,
     IN LONGLONG ExChange,
     IN LONGLONG Comperand
@@ -1125,24 +1067,6 @@ InterlockedCompareExchange (
     IN LONG ExChange,
     IN LONG Comperand
     );
-
-LONG
-__cdecl
-InterlockedCompareExchangeRelease (
-    IN OUT LONG volatile *Destination,
-    IN LONG ExChange,
-    IN LONG Comperand
-    );
-
-
-LONG
-__cdecl
-InterlockedCompareExchangeAcquire (
-    IN OUT LONG volatile *Destination,
-    IN LONG ExChange,
-    IN LONG Comperand
-    );
-
 
 PVOID
 __cdecl
@@ -1236,40 +1160,26 @@ InterlockedXor64_Inline (
 #endif
 
 #pragma intrinsic(_InterlockedIncrement)
-#pragma intrinsic(_InterlockedIncrement_acq)
-#pragma intrinsic(_InterlockedIncrement_rel)
 #pragma intrinsic(_InterlockedDecrement)
-#pragma intrinsic(_InterlockedDecrement_acq)
-#pragma intrinsic(_InterlockedDecrement_rel)
 #pragma intrinsic(_InterlockedExchange)
 #pragma intrinsic(_InterlockedExchangeAdd)
 #pragma intrinsic(_InterlockedCompareExchange)
-#pragma intrinsic(_InterlockedCompareExchange_acq)
-#pragma intrinsic(_InterlockedCompareExchange_rel)
 #pragma intrinsic(_InterlockedExchangePointer)
 #pragma intrinsic(_InterlockedCompareExchangePointer)
 #pragma intrinsic(_InterlockedIncrement64)
 #pragma intrinsic(_InterlockedDecrement64)
 #pragma intrinsic(_InterlockedExchange64)
-#pragma intrinsic(_InterlockedExchange64_acq)
 #pragma intrinsic(_InterlockedCompareExchange64)
-#pragma intrinsic(_InterlockedCompareExchange64_acq)
-#pragma intrinsic(_InterlockedCompareExchange64_rel)
 #pragma intrinsic(_InterlockedExchangeAdd64)
+
 
 #elif defined(_M_AMD64) && !defined(RC_INVOKED)
 
 #define InterlockedIncrement _InterlockedIncrement
-#define InterlockedIncrementAcquire InterlockedIncrement
-#define InterlockedIncrementRelease InterlockedIncrement
 #define InterlockedDecrement _InterlockedDecrement
-#define InterlockedDecrementAcquire InterlockedDecrement
-#define InterlockedDecrementRelease InterlockedDecrement
 #define InterlockedExchange _InterlockedExchange
 #define InterlockedExchangeAdd _InterlockedExchangeAdd
 #define InterlockedCompareExchange _InterlockedCompareExchange
-#define InterlockedCompareExchangeAcquire InterlockedCompareExchange
-#define InterlockedCompareExchangeRelease InterlockedCompareExchange
 #define InterlockedExchangePointer _InterlockedExchangePointer
 #define InterlockedCompareExchangePointer _InterlockedCompareExchangePointer
 #define InterlockedAnd64 _InterlockedAnd64
@@ -1280,8 +1190,6 @@ InterlockedXor64_Inline (
 #define InterlockedExchange64 _InterlockedExchange64
 #define InterlockedExchangeAdd64 _InterlockedExchangeAdd64
 #define InterlockedCompareExchange64 _InterlockedCompareExchange64
-#define InterlockedCompareExchangeAcquire64 InterlockedCompareExchange64
-#define InterlockedCompareExchangeRelease64 InterlockedCompareExchange64
 
 
 LONG
@@ -1590,17 +1498,6 @@ __InlineInterlockedCompareExchangePointer (
     (PVOID)(LONG_PTR)InterlockedCompareExchange((LONG volatile *)(Destination), (LONG)(LONG_PTR)(ExChange), (LONG)(LONG_PTR)(Comperand))
 
 #endif /* __cplusplus */
-
-#define InterlockedIncrementAcquire InterlockedIncrement
-#define InterlockedIncrementRelease InterlockedIncrement
-#define InterlockedDecrementAcquire InterlockedDecrement
-#define InterlockedDecrementRelease InterlockedDecrement
-#define InterlockedIncrementAcquire InterlockedIncrement
-#define InterlockedIncrementRelease InterlockedIncrement
-#define InterlockedCompareExchangeAcquire InterlockedCompareExchange
-#define InterlockedCompareExchangeRelease InterlockedCompareExchange
-#define InterlockedCompareExchangeAcquire64 InterlockedCompareExchange64
-#define InterlockedCompareExchangeRelease64 InterlockedCompareExchange64
 
 #endif /* X86 | IA64 */
 
@@ -2818,7 +2715,7 @@ typedef VOID (WINAPI* PRESTORE_LAST_ERROR)(DWORD);
 #endif
 #endif
 
-#define HasOverlappedIoCompleted(lpOverlapped) (((DWORD)(lpOverlapped)->Internal) != STATUS_PENDING)
+#define HasOverlappedIoCompleted(lpOverlapped) ((lpOverlapped)->Internal != STATUS_PENDING)
 
 WINBASEAPI
 BOOL
@@ -5324,28 +5221,6 @@ GetModuleHandleExW(
 #endif
 #endif
 
-#if _WIN32_WINNT >= 0x0502
-
-WINBASEAPI
-BOOL
-WINAPI
-NeedCurrentDirectoryForExePathA(
-    IN LPCSTR ExeName
-    );
-WINBASEAPI
-BOOL
-WINAPI
-NeedCurrentDirectoryForExePathW(
-    IN LPCWSTR ExeName
-    );
-#ifdef UNICODE
-#define NeedCurrentDirectoryForExePath  NeedCurrentDirectoryForExePathW
-#else
-#define NeedCurrentDirectoryForExePath  NeedCurrentDirectoryForExePathA
-#endif // !UNICODE
-
-#endif
-
 WINBASEAPI
 BOOL
 WINAPI
@@ -6403,14 +6278,6 @@ GetSystemWow64DirectoryW(
 #else
 #define GetSystemWow64Directory  GetSystemWow64DirectoryA
 #endif // !UNICODE
-
-WINBASEAPI
-BOOLEAN
-WINAPI
-Wow64EnableWow64FsRedirection (
-    IN BOOLEAN Wow64FsEnableRedirection
-    );
-
 
 //
 // for GetProcAddress
@@ -9056,9 +8923,9 @@ LookupAccountSidA(
     IN LPCSTR lpSystemName,
     IN PSID Sid,
     OUT LPSTR Name,
-    IN OUT LPDWORD cchName,
+    IN OUT LPDWORD cbName,
     OUT LPSTR ReferencedDomainName,
-    IN OUT LPDWORD cchReferencedDomainName,
+    IN OUT LPDWORD cbReferencedDomainName,
     OUT PSID_NAME_USE peUse
     );
 WINADVAPI
@@ -9068,9 +8935,9 @@ LookupAccountSidW(
     IN LPCWSTR lpSystemName,
     IN PSID Sid,
     OUT LPWSTR Name,
-    IN OUT LPDWORD cchName,
+    IN OUT LPDWORD cbName,
     OUT LPWSTR ReferencedDomainName,
-    IN OUT LPDWORD cchReferencedDomainName,
+    IN OUT LPDWORD cbReferencedDomainName,
     OUT PSID_NAME_USE peUse
     );
 #ifdef UNICODE
@@ -9088,7 +8955,7 @@ LookupAccountNameA(
     OUT PSID Sid,
     IN OUT LPDWORD cbSid,
     OUT LPSTR ReferencedDomainName,
-    IN OUT LPDWORD cchReferencedDomainName,
+    IN OUT LPDWORD cbReferencedDomainName,
     OUT PSID_NAME_USE peUse
     );
 WINADVAPI
@@ -9100,7 +8967,7 @@ LookupAccountNameW(
     OUT PSID Sid,
     IN OUT LPDWORD cbSid,
     OUT LPWSTR ReferencedDomainName,
-    IN OUT LPDWORD cchReferencedDomainName,
+    IN OUT LPDWORD cbReferencedDomainName,
     OUT PSID_NAME_USE peUse
     );
 #ifdef UNICODE
@@ -9396,7 +9263,97 @@ SetComputerNameExW (
 #else
 #define SetComputerNameEx  SetComputerNameExA
 #endif // !UNICODE
+    
+WINBASEAPI
+DWORD
+WINAPI
+AddLocalAlternateComputerNameA (
+    IN LPCSTR lpDnsFQHostname,
+    IN ULONG    ulFlags
+    );
+WINBASEAPI
+DWORD
+WINAPI
+AddLocalAlternateComputerNameW (
+    IN LPCWSTR lpDnsFQHostname,
+    IN ULONG    ulFlags
+    );
+#ifdef UNICODE
+#define AddLocalAlternateComputerName  AddLocalAlternateComputerNameW
+#else
+#define AddLocalAlternateComputerName  AddLocalAlternateComputerNameA
+#endif // !UNICODE
 
+WINBASEAPI
+DWORD
+WINAPI
+RemoveLocalAlternateComputerNameA (
+    IN LPCSTR lpAltDnsFQHostname,
+    IN ULONG    ulFlags
+    );
+WINBASEAPI
+DWORD
+WINAPI
+RemoveLocalAlternateComputerNameW (
+    IN LPCWSTR lpAltDnsFQHostname,
+    IN ULONG    ulFlags
+    );
+#ifdef UNICODE
+#define RemoveLocalAlternateComputerName  RemoveLocalAlternateComputerNameW
+#else
+#define RemoveLocalAlternateComputerName  RemoveLocalAlternateComputerNameA
+#endif // !UNICODE
+
+WINBASEAPI
+DWORD
+WINAPI
+SetLocalPrimaryComputerNameA (
+    IN LPCSTR  lpAltDnsFQHostname,
+    IN ULONG     ulFlags
+    );
+WINBASEAPI
+DWORD
+WINAPI
+SetLocalPrimaryComputerNameW (
+    IN LPCWSTR  lpAltDnsFQHostname,
+    IN ULONG     ulFlags
+    );
+#ifdef UNICODE
+#define SetLocalPrimaryComputerName  SetLocalPrimaryComputerNameW
+#else
+#define SetLocalPrimaryComputerName  SetLocalPrimaryComputerNameA
+#endif // !UNICODE
+
+typedef enum _COMPUTER_NAME_TYPE {
+    PrimaryComputerName,
+    AlternateComputerNames,
+    AllComputerNames,
+    ComputerNameTypeMax
+} COMPUTER_NAME_TYPE ;
+
+WINBASEAPI
+DWORD
+WINAPI
+EnumerateLocalComputerNamesA (
+    IN COMPUTER_NAME_TYPE        NameType,
+    IN ULONG                     ulFlags,
+    IN OUT LPSTR               lpDnsFQHostname,
+    IN OUT LPDWORD               nSize
+    );
+WINBASEAPI
+DWORD
+WINAPI
+EnumerateLocalComputerNamesW (
+    IN COMPUTER_NAME_TYPE        NameType,
+    IN ULONG                     ulFlags,
+    IN OUT LPWSTR               lpDnsFQHostname,
+    IN OUT LPDWORD               nSize
+    );
+#ifdef UNICODE
+#define EnumerateLocalComputerNames  EnumerateLocalComputerNamesW
+#else
+#define EnumerateLocalComputerNames  EnumerateLocalComputerNamesA
+#endif // !UNICODE
 
 WINBASEAPI
 BOOL

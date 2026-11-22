@@ -8150,7 +8150,7 @@ PassportClientServices;
 #endif
 #endif /* __Shell32_LIBRARY_DEFINED__ */
 
-/* interface __MIDL_itf_shldisp_0283 */
+/* interface __MIDL_itf_shldisp_0282 */
 /* [local] */ 
 
 
@@ -8171,8 +8171,8 @@ PassportClientServices;
 //-------------------------------------------------------------------------
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shldisp_0283_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shldisp_0283_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shldisp_0282_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shldisp_0282_v0_0_s_ifspec;
 
 #ifndef __IAutoComplete_INTERFACE_DEFINED__
 #define __IAutoComplete_INTERFACE_DEFINED__
@@ -8441,7 +8441,7 @@ void __RPC_STUB IAutoComplete2_GetOptions_Stub(
 #endif 	/* __IAutoComplete2_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shldisp_0285 */
+/* interface __MIDL_itf_shldisp_0284 */
 /* [local] */ 
 
 // INTERFACE: IEnumACString
@@ -8456,8 +8456,8 @@ void __RPC_STUB IAutoComplete2_GetOptions_Stub(
 //
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shldisp_0285_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shldisp_0285_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shldisp_0284_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shldisp_0284_v0_0_s_ifspec;
 
 #ifndef __IEnumACString_INTERFACE_DEFINED__
 #define __IEnumACString_INTERFACE_DEFINED__
@@ -8640,7 +8640,7 @@ void __RPC_STUB IEnumACString_GetEnumOptions_Stub(
 #endif 	/* __IEnumACString_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shldisp_0286 */
+/* interface __MIDL_itf_shldisp_0285 */
 /* [local] */ 
 
 // INTERFACE: IAsyncOperation
@@ -8692,8 +8692,8 @@ void __RPC_STUB IEnumACString_GetEnumOptions_Stub(
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shldisp_0286_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shldisp_0286_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shldisp_0285_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shldisp_0285_v0_0_s_ifspec;
 
 #ifndef __IAsyncOperation_INTERFACE_DEFINED__
 #define __IAsyncOperation_INTERFACE_DEFINED__

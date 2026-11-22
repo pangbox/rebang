@@ -1,4 +1,4 @@
-/*++ BUILD Version: 0092     Increment this if a change has global effects
+/*++ BUILD Version: 0081     Increment this if a change has global effects
 
 Copyright (c) Microsoft Corporation. All rights reserved.
 
@@ -179,14 +179,6 @@ typedef unsigned long POINTER_64_INT;
 #define DECLSPEC_ADDRSAFE  __declspec(address_safe)
 #else
 #define DECLSPEC_ADDRSAFE
-#endif
-#endif
-
-#ifndef DECLSPEC_NOINLINE
-#if (_MSC_VER >= 1300)
-#define DECLSPEC_NOINLINE  __declspec(noinline)
-#else
-#define DECLSPEC_NOINLINE
 #endif
 #endif
 
@@ -548,6 +540,70 @@ typedef DWORDLONG *PDWORDLONG;
 #define Int64ShraMod32(a, b) ((LONGLONG)(a) >> (b))
 #define Int64ShrlMod32(a, b) ((ULONGLONG)(a) >> (b))
 
+#elif defined(_M_MRX000)
+
+//
+// MIPS uses intrinsic functions to perform shifts by 0..31 and multiplies of
+// 32-bits times 32-bits to 64-bits.
+//
+
+#define Int32x32To64 __emul
+#define UInt32x32To64 __emulu
+
+#define Int64ShllMod32 __ll_lshift
+#define Int64ShraMod32 __ll_rshift
+#define Int64ShrlMod32 __ull_rshift
+
+#if defined (__cplusplus)
+extern "C" {
+#endif
+
+LONGLONG
+NTAPI
+Int32x32To64 (
+    LONG Multiplier,
+    LONG Multiplicand
+    );
+
+ULONGLONG
+NTAPI
+UInt32x32To64 (
+    DWORD Multiplier,
+    DWORD Multiplicand
+    );
+
+ULONGLONG
+NTAPI
+Int64ShllMod32 (
+    ULONGLONG Value,
+    DWORD ShiftCount
+    );
+
+LONGLONG
+NTAPI
+Int64ShraMod32 (
+    LONGLONG Value,
+    DWORD ShiftCount
+    );
+
+ULONGLONG
+NTAPI
+Int64ShrlMod32 (
+    ULONGLONG Value,
+    DWORD ShiftCount
+    );
+
+#if defined (__cplusplus)
+};
+#endif
+
+#pragma intrinsic(__emul)
+#pragma intrinsic(__emulu)
+
+#pragma intrinsic(__ll_lshift)
+#pragma intrinsic(__ll_rshift)
+#pragma intrinsic(__ull_rshift)
+
 #elif defined(_M_IX86)
 
 //
@@ -640,6 +696,32 @@ Int64ShrlMod32 (
 #pragma warning(default:4035)
 #endif
 
+#elif defined(_M_ALPHA)
+
+//
+// Alpha has native 64-bit operations that are just as fast as their 32-bit
+// counter parts. Therefore, the int64 data type is used directly to form
+// shifts of 0..31 and multiplies of 32-bits times 32-bits to form a 64-bit
+// product.
+//
+
+#define Int32x32To64(a, b) ((LONGLONG)((LONG)(a)) * (LONGLONG)((LONG)(b)))
+#define UInt32x32To64(a, b) ((ULONGLONG)((DWORD)(a)) * (ULONGLONG)((DWORD)(b)))
+
+#define Int64ShllMod32(a, b) ((ULONGLONG)(a) << (b))
+#define Int64ShraMod32(a, b) ((LONGLONG)(a) >> (b))
+#define Int64ShrlMod32(a, b) ((ULONGLONG)(a) >> (b))
+
+
+#elif defined(_M_PPC)
+
+#define Int32x32To64(a, b) ((LONGLONG)((LONG)(a)) * (LONGLONG)((LONG)(b)))
+#define UInt32x32To64(a, b) ((ULONGLONG)((DWORD)(a)) * (ULONGLONG)((DWORD)(b)))
+
+#define Int64ShllMod32(a, b) ((ULONGLONG)(a) << (b))
+#define Int64ShraMod32(a, b) ((LONGLONG)(a) >> (b))
+#define Int64ShrlMod32(a, b) ((ULONGLONG)(a) >> (b))
+
 #elif defined(_68K_) || defined(_MPPC_)
 
 //
@@ -656,8 +738,8 @@ Int64ShrlMod32 (
 #elif defined(_M_IA64) || defined(_M_AMD64)
 
 //
-// IA64 and AMD64 have native 64-bit operations that are just as fast as their
-// 32-bit counter parts. Therefore, the int64 data type is used directly to form
+// IA64 has native 64-bit operations that are just as fast as their 32-bit
+// counter parts. Therefore, the int64 data type is used directly to form
 // shifts of 0..31 and multiplies of 32-bits times 32-bits to form a 64-bit
 // product.
 //
@@ -743,6 +825,8 @@ typedef struct  _OBJECTID {     // size is 20
 
 #define FIELD_OFFSET(type, field)    ((LONG)(LONG_PTR)&(((type *)0)->field))
 
+#if(_WIN32_WINNT > 0x0500)
+
 //
 // Calculate the size of a field in a structure of type type, without
 // knowing or stating the type of the field.
@@ -812,6 +896,8 @@ typedef struct  _OBJECTID {     // size is 20
 
 #define RTL_BITS_OF_FIELD(type, field) (RTL_BITS_OF(RTL_FIELD_TYPE(type, field)))
 
+#endif /* _WIN32_WINNT > 0x0500 */
+
 //
 // Calculate the address of the base of the structure given its type, and an
 // address of a field within the structure.
@@ -836,7 +922,6 @@ typedef struct  _OBJECTID {     // size is 20
 #define VER_SUITE_PERSONAL                  0x00000200
 #define VER_SUITE_BLADE                     0x00000400
 #define VER_SUITE_EMBEDDED_RESTRICTED       0x00000800
-#define VER_SUITE_SECURITY_APPLIANCE        0x00001000
 
 
 //
@@ -1280,114 +1365,6 @@ typedef KSPIN_LOCK *PKSPIN_LOCK;
 #if defined(_M_AMD64) && !defined(RC_INVOKED) && !defined(MIDL_PASS)
 
 //
-// Define bit test intrinsics.
-//
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#define BitTest _bittest
-#define BitTestAndComplement _bittestandcomplement
-#define BitTestAndSet _bittestandset
-#define BitTestAndReset _bittestandreset
-#define InterlockedBitTestAndSet _interlockedbittestandset
-#define InterlockedBitTestAndReset _interlockedbittestandreset
-
-#define BitTest64 _bittest64
-#define BitTestAndComplement64 _bittestandcomplement64
-#define BitTestAndSet64 _bittestandset64
-#define BitTestAndReset64 _bittestandreset64
-#define InterlockedBitTestAndSet64 _interlockedbittestandset64
-#define InterlockedBitTestAndReset64 _interlockedbittestandreset64
-
-BOOLEAN
-_bittest (
-    IN LONG *Base,
-    IN LONG Offset
-    );
-
-BOOLEAN
-_bittestandcomplement (
-    IN LONG *Base,
-    IN LONG Offset
-    );
-
-BOOLEAN
-_bittestandset (
-    IN LONG *Base,
-    IN LONG Offset
-    );
-
-BOOLEAN
-_bittestandreset (
-    IN LONG *Base,
-    IN LONG Offset
-    );
-
-BOOLEAN
-_interlockedbittestandset (
-    IN LONG *Base,
-    IN LONG Offset
-    );
-
-BOOLEAN
-_interlockedbittestandreset (
-    IN LONG *Base,
-    IN LONG Offset
-    );
-
-BOOLEAN
-_bittest64 (
-    IN LONG64 *Base,
-    IN LONG64 Offset
-    );
-
-BOOLEAN
-_bittestandcomplement64 (
-    IN LONG64 *Base,
-    IN LONG64 Offset
-    );
-
-BOOLEAN
-_bittestandset64 (
-    IN LONG64 *Base,
-    IN LONG64 Offset
-    );
-
-BOOLEAN
-_bittestandreset64 (
-    IN LONG64 *Base,
-    IN LONG64 Offset
-    );
-
-BOOLEAN
-_interlockedbittestandset64 (
-    IN LONG64 *Base,
-    IN LONG64 Offset
-    );
-
-BOOLEAN
-_interlockedbittestandreset64 (
-    IN LONG64 *Base,
-    IN LONG64 Offset
-    );
-
-#pragma intrinsic(_bittest)
-#pragma intrinsic(_bittestandcomplement)
-#pragma intrinsic(_bittestandset)
-#pragma intrinsic(_bittestandreset)
-#pragma intrinsic(_interlockedbittestandset)
-#pragma intrinsic(_interlockedbittestandreset)
-
-#pragma intrinsic(_bittest64)
-#pragma intrinsic(_bittestandcomplement64)
-#pragma intrinsic(_bittestandset64)
-#pragma intrinsic(_bittestandreset64)
-#pragma intrinsic(_interlockedbittestandset64)
-#pragma intrinsic(_interlockedbittestandreset64)
-
-//
 // Define bit scan intrinsics.
 //
 
@@ -1460,34 +1437,10 @@ VOID
 _mm_sfence (
     VOID
     );
-        
-void 
-_mm_prefetch(
-    CHAR CONST *a, 
-    int sel
-    );
 
-/* constants for use with _mm_prefetch */
-#define _MM_HINT_T0     1
-#define _MM_HINT_T1     2
-#define _MM_HINT_T2     3
-#define _MM_HINT_NTA    0
-
-#pragma intrinsic(_mm_prefetch)
 #pragma intrinsic(_mm_lfence)
 #pragma intrinsic(_mm_mfence)
 #pragma intrinsic(_mm_sfence)
-
-#define YieldProcessor() 
-#define MemoryBarrier _mm_mfence
-#define PreFetchCacheLine(l, a)  _mm_prefetch((CHAR CONST *) a, l)
-
-//
-// PreFetchCacheLine level defines.
-//
-
-#define PF_TEMPORAL_LEVEL_1  _MM_HINT_T0
-#define PF_NON_TEMPORAL_LEVEL_ALL _MM_HINT_NTA
 
 //
 // Define function to get the caller's EFLAGs value.
@@ -1516,78 +1469,41 @@ __rdtsc (
 #pragma intrinsic(__rdtsc)
 
 //
-// Define functions to move strings as bytes, words, dwords, and qwords.
+// Define functions to move strings or bytes, words, dwords, and qwords.
 //
 
 VOID
 __movsb (
     IN PBYTE  Destination,
     IN PBYTE  Source,
-    IN SIZE_T Count
+    IN DWORD Count
     );
 
 VOID
 __movsw (
     IN PWORD   Destination,
     IN PWORD   Source,
-    IN SIZE_T Count
+    IN DWORD Count
     );
 
 VOID
 __movsd (
     IN PDWORD Destination,
     IN PDWORD Source,
-    IN SIZE_T Count
+    IN DWORD Count
     );
 
 VOID
 __movsq (
     IN PULONGLONG Destination,
     IN PULONGLONG Source,
-    IN SIZE_T Count
+    IN DWORD Count
     );
 
 #pragma intrinsic(__movsb)
 #pragma intrinsic(__movsw)
 #pragma intrinsic(__movsd)
 #pragma intrinsic(__movsq)
-
-//
-// Define functions to store strings as bytes, words, dwords, and qwords.
-//
-
-VOID
-__stosb (
-    IN PBYTE  Destination,
-    IN BYTE  Value,
-    IN SIZE_T Count
-    );
-
-VOID
-__stosw (
-    IN PWORD   Destination,
-    IN WORD   Value,
-    IN SIZE_T Count
-    );
-
-VOID
-__stosd (
-    IN PDWORD Destination,
-    IN DWORD Value,
-    IN SIZE_T Count
-    );
-
-VOID
-__stosq (
-    IN PDWORD64 Destination,
-    IN DWORD64 Value,
-    IN SIZE_T Count
-    );
-
-#pragma intrinsic(__stosb)
-#pragma intrinsic(__stosw)
-#pragma intrinsic(__stosd)
-#pragma intrinsic(__stosq)
 
 //
 // Define functions to capture the high 64-bits of a 128-bit multiply.
@@ -1667,10 +1583,6 @@ __writegsqword (
 #pragma intrinsic(__writegsword)
 #pragma intrinsic(__writegsdword)
 #pragma intrinsic(__writegsqword)
-
-#ifdef __cplusplus
-}
-#endif 
 
 #endif // defined(_M_AMD64) && !defined(RC_INVOKED) && !defined(MIDL_PASS)
 
@@ -1880,73 +1792,6 @@ typedef struct DECLSPEC_ALIGN(16) _CONTEXT {
     DWORD64 Fill1;
 } CONTEXT, *PCONTEXT;
 
-//
-// Define function table entry - a function table entry is generated for
-// each frame function.
-//
-
-typedef struct _RUNTIME_FUNCTION {
-    DWORD BeginAddress;
-    DWORD EndAddress;
-    DWORD UnwindData;
-} RUNTIME_FUNCTION, *PRUNTIME_FUNCTION;
-
-//
-// Define dynamic function table entry.
-//
-
-typedef
-PRUNTIME_FUNCTION
-(*PGET_RUNTIME_FUNCTION_CALLBACK) (
-    IN DWORD64 ControlPc,
-    IN PVOID Context
-    );
-
-
-typedef
-DWORD   
-(*POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK) (
-    IN HANDLE Process,
-    IN PVOID TableAddress,
-    OUT PDWORD Entries,
-    OUT PRUNTIME_FUNCTION* Functions
-    );
-
-#define OUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK_EXPORT_NAME \
-    "OutOfProcessFunctionTableCallback"
-
-//
-// Define runtime exception handling prototypes.
-//
-
-VOID
-RtlRestoreContext (
-    IN PCONTEXT ContextRecord,
-    IN struct _EXCEPTION_RECORD *ExceptionRecord OPTIONAL
-    );
-
-
-BOOLEAN
-RtlAddFunctionTable (
-    IN PRUNTIME_FUNCTION FunctionTable,
-    IN DWORD EntryCount,
-    IN DWORD64 BaseAddress
-    );
-
-BOOLEAN
-RtlInstallFunctionTableCallback (
-    IN DWORD64 TableIdentifier,
-    IN DWORD64 BaseAddress,
-    IN DWORD Length,
-    IN PGET_RUNTIME_FUNCTION_CALLBACK Callback,
-    IN PVOID Context,
-    IN PCWSTR OutOfProcessCallbackDll OPTIONAL
-    );
-
-BOOLEAN
-RtlDeleteFunctionTable (
-    IN PRUNTIME_FUNCTION FunctionTable
-    );
 
 #endif // _AMD64_
 
@@ -2219,9 +2064,6 @@ __jump_unwind (
 //
 // Define FS referencing intrinsics
 //
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 BYTE 
 __readfsbyte (
@@ -2255,10 +2097,6 @@ __writefsdword (
     IN DWORD Offset,
     IN DWORD Data
     );
-
-#ifdef __cplusplus
-}
-#endif
  
 #pragma intrinsic(__readfsbyte)
 #pragma intrinsic(__readfsword)
@@ -2273,34 +2111,6 @@ __writefsdword (
 
 
 #if !defined(MIDL_PASS) && defined(_M_IX86)
-
-FORCEINLINE
-VOID
-MemoryBarrier (
-    VOID
-    )
-{
-    LONG Barrier;
-    __asm {
-        xchg Barrier, eax
-    }
-}
-
-#define YieldProcessor() __asm { rep nop }
-
-//
-// Prefetch is not supported on all x86 procssors.
-//
-
-#define PreFetchCacheLine(l, a)
-
-//
-// PreFetchCacheLine level defines.
-//
-
-#define PF_TEMPORAL_LEVEL_1 
-#define PF_NON_TEMPORAL_LEVEL_ALL
-// end_ntddk
 
 #if (_MSC_FULL_VER >= 13012035)
 
@@ -2325,11 +2135,9 @@ _inline PVOID GetCurrentFiber( void ) { __asm mov eax, fs:[0x10] }
 #pragma warning (default:4035)        // Reenable it
 #endif
 #endif
-
-// begin_ntddk 
 #endif
 
-// begin_wx86
+// begin_ntddk begin_wx86
 
 //
 //  Define the size of the 80387 save area, which is in the context frame.
@@ -3334,10 +3142,17 @@ __jump_unwind (
 #if !defined(__midl) && !defined(GENUTIL) && !defined(_GENIA64_) && defined(_IA64_)
 
 void * _cdecl _rdteb(void);
-#if defined(_M_IA64)
+#if defined(_M_IA64)                    // winnt
+#pragma intrinsic(_rdteb)               // winnt
+#endif                                  // winnt
 
-#pragma intrinsic(_rdteb)
+
+#if defined(_M_IA64)
 #define NtCurrentTeb()      ((struct _TEB *)_rdteb())
+#else
+struct _TEB *
+NtCurrentTeb(void);
+#endif
 
 //
 // Define functions to get the address of the current fiber and the
@@ -3346,64 +3161,6 @@ void * _cdecl _rdteb(void);
 
 #define GetCurrentFiber() (((PNT_TIB)NtCurrentTeb())->FiberData)
 #define GetFiberData() (*(PVOID *)(GetCurrentFiber()))
-
-
-// begin_ntddk begin_nthal
-
-void 
-__yield(
-   void
-   );
-
-void
-__mf(
-    void
-    );
-
-void 
-__lfetch(
-    int Level, 
-    VOID CONST *Address
-    );
-
-void 
-__lfetchfault(
-    int Level, 
-    VOID CONST *Address
-    );
-
-//
-// __lfetch control defines.
-//
-
-#define MD_LFHINT_NONE    0x00
-#define MD_LFHINT_NT1     0x01
-#define MD_LFHINT_NT2     0x02
-#define MD_LFHINT_NTA     0x03
-
-#pragma intrinsic (__yield)
-#pragma intrinsic (__lfetch)
-#pragma intrinsic (__lfetchfault)
-#pragma intrinsic (__mf)
-
-
-#define YieldProcessor __yield
-#define MemoryBarrier __mf
-#define PreFetchCacheLine  __lfetch
-
-//
-// PreFetchCacheLine level defines.
-//
-
-#define PF_TEMPORAL_LEVEL_1  MD_LFHINT_NONE
-#define PF_NON_TEMPORAL_LEVEL_ALL MD_LFHINT_NTA
-
-// end_ntddk end_nthal
-
-#else
-struct _TEB *
-NtCurrentTeb(void);
-#endif
 
 #endif  // !defined(__midl) && !defined(GENUTIL) && !defined(_GENIA64_) && defined(_M_IA64)
 
@@ -3430,11 +3187,6 @@ NtCurrentTeb(void);
 #define CONTEXT_FLOATING_POINT          (CONTEXT_LOWER_FLOATING_POINT | CONTEXT_HIGHER_FLOATING_POINT)
 #define CONTEXT_FULL                    (CONTEXT_CONTROL | CONTEXT_FLOATING_POINT | CONTEXT_INTEGER | CONTEXT_IA32_CONTROL)
 #define CONTEXT_ALL                     (CONTEXT_CONTROL | CONTEXT_FLOATING_POINT | CONTEXT_INTEGER | CONTEXT_DEBUG | CONTEXT_IA32_CONTROL)
-
-#define CONTEXT_EXCEPTION_ACTIVE        0x8000000
-#define CONTEXT_SERVICE_ACTIVE          0x10000000
-#define CONTEXT_EXCEPTION_REQUEST       0x40000000
-#define CONTEXT_EXCEPTION_REPORTING     0x80000000
 
 #endif // !defined(RC_INVOKED)
 
@@ -3744,6 +3496,8 @@ typedef struct _CONTEXT {
 
 } CONTEXT, *PCONTEXT;
 
+// begin_winnt
+
 //
 // Plabel descriptor structure definition
 //
@@ -3753,71 +3507,11 @@ typedef struct _PLABEL_DESCRIPTOR {
    ULONGLONG GlobalPointer;
 } PLABEL_DESCRIPTOR, *PPLABEL_DESCRIPTOR;
 
-//
-// Function table entry structure definition.
-//
 
-typedef struct _RUNTIME_FUNCTION {
-    DWORD BeginAddress;
-    DWORD EndAddress;
-    DWORD UnwindInfoAddress;
-} RUNTIME_FUNCTION, *PRUNTIME_FUNCTION;
-
-//
-// Define dynamic function table entry.
-//
-
-typedef
-PRUNTIME_FUNCTION
-(*PGET_RUNTIME_FUNCTION_CALLBACK) (
-    IN DWORD64 ControlPc,
-    IN PVOID Context
-    );
-
-typedef
-DWORD   
-(*POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK) (
-    IN HANDLE Process,
-    IN PVOID TableAddress,
-    OUT PDWORD Entries,
-    OUT PRUNTIME_FUNCTION* Functions
-    );
-
-#define OUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK_EXPORT_NAME \
-    "OutOfProcessFunctionTableCallback"
+#endif // _IA64_
 
 
-BOOLEAN
-RtlAddFunctionTable(
-    IN PRUNTIME_FUNCTION FunctionTable,
-    IN DWORD             EntryCount,
-    IN ULONGLONG         BaseAddress,
-    IN ULONGLONG         TargetGp
-    );
-
-BOOLEAN
-RtlInstallFunctionTableCallback (
-    IN DWORD64 TableIdentifier,
-    IN DWORD64 BaseAddress,
-    IN DWORD Length,
-    IN DWORD64 TargetGp,
-    IN PGET_RUNTIME_FUNCTION_CALLBACK Callback,
-    IN PVOID Context,
-    IN PCWSTR OutOfProcessCallbackDll OPTIONAL
-    );
-
-BOOLEAN
-RtlDeleteFunctionTable (
-    IN PRUNTIME_FUNCTION FunctionTable
-    );
-
-
-VOID
-RtlRestoreContext (
-    IN PCONTEXT ContextRecord,
-    IN struct _EXCEPTION_RECORD *ExceptionRecord OPTIONAL
-    );
-
+#ifdef _IA64_
 
 VOID
 __jump_unwind (
@@ -4265,7 +3959,6 @@ typedef SID_AND_ATTRIBUTES_ARRAY *PSID_AND_ATTRIBUTES_ARRAY;
 #define DOMAIN_ALIAS_RID_MONITORING_USERS       (0x0000022EL)
 #define DOMAIN_ALIAS_RID_LOGGING_USERS          (0x0000022FL)
 #define DOMAIN_ALIAS_RID_AUTHORIZATIONACCESS    (0x00000230L)
-#define DOMAIN_ALIAS_RID_TS_LICENSE_SERVERS     (0x00000231L)
 
 
 
@@ -4331,7 +4024,6 @@ typedef enum {
     WinBuiltinPerfMonitoringUsersSid            = 57,
     WinBuiltinPerfLoggingUsersSid               = 58,
     WinBuiltinAuthorizationAccessSid            = 59,
-    WinBuiltinTerminalServerLicenseServersSid   = 60,
 
 } WELL_KNOWN_SID_TYPE;
 
@@ -5035,8 +4727,6 @@ typedef struct _PRIVILEGE_SET {
 #define SE_SYNC_AGENT_NAME                TEXT("SeSyncAgentPrivilege")
 #define SE_ENABLE_DELEGATION_NAME         TEXT("SeEnableDelegationPrivilege")
 #define SE_MANAGE_VOLUME_NAME             TEXT("SeManageVolumePrivilege")
-#define SE_IMPERSONATE_NAME               TEXT("SeImpersonatePrivilege")
-#define SE_CREATE_GLOBAL_NAME             TEXT("SeCreateGlobalPrivilege")
 
 
 ////////////////////////////////////////////////////////////////////
@@ -5152,7 +4842,6 @@ typedef enum _TOKEN_INFORMATION_CLASS {
     TokenSessionReference,
     TokenSandBoxInert,
     TokenAuditPolicy,
-    TokenOrigin,
     MaxTokenInfoClass  // MaxTokenInfoClass should always be the last enum
 } TOKEN_INFORMATION_CLASS, *PTOKEN_INFORMATION_CLASS;
 
@@ -5265,11 +4954,7 @@ typedef struct _TOKEN_CONTROL {
     LUID AuthenticationId;
     LUID ModifiedId;
     TOKEN_SOURCE TokenSource;
-} TOKEN_CONTROL, *PTOKEN_CONTROL;
-
-typedef struct _TOKEN_ORIGIN {
-    LUID OriginatingLogonSession ;
-} TOKEN_ORIGIN, * PTOKEN_ORIGIN ;
+    } TOKEN_CONTROL, *PTOKEN_CONTROL;
 
 //
 // Security Tracking Mode
@@ -5472,7 +5157,7 @@ typedef struct _IO_COUNTERS {
     ULONGLONG OtherTransferCount;
 } IO_COUNTERS;
 typedef IO_COUNTERS *PIO_COUNTERS;
-
+//
 
 typedef struct _JOBOBJECT_BASIC_ACCOUNTING_INFORMATION {
     LARGE_INTEGER TotalUserTime;
@@ -5752,7 +5437,7 @@ typedef struct _MEMORY_BASIC_INFORMATION32 {
     DWORD Type;
 } MEMORY_BASIC_INFORMATION32, *PMEMORY_BASIC_INFORMATION32;
 
-typedef struct DECLSPEC_ALIGN(16) _MEMORY_BASIC_INFORMATION64 {
+typedef struct _MEMORY_BASIC_INFORMATION64 {
     ULONGLONG BaseAddress;
     ULONGLONG AllocationBase;
     DWORD     AllocationProtect;
@@ -6746,7 +6431,6 @@ typedef PIMAGE_NT_HEADERS32                 PIMAGE_NT_HEADERS;
 //      IMAGE_LIBRARY_PROCESS_TERM           0x0002     // Reserved.
 //      IMAGE_LIBRARY_THREAD_INIT            0x0004     // Reserved.
 //      IMAGE_LIBRARY_THREAD_TERM            0x0008     // Reserved.
-#define IMAGE_DLLCHARACTERISTICS_NO_ISOLATION 0x0200    // Image understands isolation and doesn't want it
 #define IMAGE_DLLCHARACTERISTICS_NO_SEH      0x0400     // Image does not use SEH.  No SE handler may reside in this image
 #define IMAGE_DLLCHARACTERISTICS_NO_BIND     0x0800     // Do not bind this image.
 //                                           0x1000     // Reserved.
@@ -7273,9 +6957,6 @@ typedef IMAGE_RELOCATION UNALIGNED *PIMAGE_RELOCATION;
 #define IMAGE_REL_AMD64_SECREL          0x000B  // 32 bit offset from base of section containing target
 #define IMAGE_REL_AMD64_SECREL7         0x000C  // 7 bit unsigned offset from base of section containing target
 #define IMAGE_REL_AMD64_TOKEN           0x000D  // 32 bit metadata token
-#define IMAGE_REL_AMD64_SREL32          0x000E  // 32 bit signed span-dependent value emitted into object
-#define IMAGE_REL_AMD64_PAIR            0x000F
-#define IMAGE_REL_AMD64_SSPAN32         0x0010  // 32 bit signed span-dependent value applied at link time
 
 //
 // IA64 relocation types.
@@ -8253,14 +7934,6 @@ RtlQueryDepthSList (
 #define HEAP_TAG_SHIFT                  18                  
 #define HEAP_MAKE_TAG_FLAGS( b, o ) ((DWORD)((b) + ((o) << 18)))  
 
-NTSYSAPI
-VOID
-NTAPI
-RtlCaptureContext (
-    OUT PCONTEXT ContextRecord
-    );
-
-
 #define IS_TEXT_UNICODE_ASCII16               0x0001
 #define IS_TEXT_UNICODE_REVERSE_ASCII16       0x0010
 
@@ -8556,11 +8229,6 @@ typedef VOID (NTAPI * RTL_VERIFIER_DLL_UNLOAD_CALLBACK) (
     PVOID Reserved
     );
 
-typedef VOID (NTAPI * RTL_VERIFIER_NTDLLHEAPFREE_CALLBACK) (
-    PVOID AllocationBase,
-    SIZE_T AllocationSize
-    );
-
 typedef struct _RTL_VERIFIER_THUNK_DESCRIPTOR {
 
     PCHAR ThunkName;
@@ -8600,12 +8268,6 @@ typedef struct _RTL_VERIFIER_PROVIDER_DESCRIPTOR {
     PVOID RtlpGetStackTraceAddress;
     PVOID RtlpDebugPageHeapCreate;
     PVOID RtlpDebugPageHeapDestroy;
-
-    //
-    // Filled by verifier provider DLL
-    // 
-    
-    RTL_VERIFIER_NTDLLHEAPFREE_CALLBACK ProviderNtdllHeapFreeCallback;
 
 } RTL_VERIFIER_PROVIDER_DESCRIPTOR, *PRTL_VERIFIER_PROVIDER_DESCRIPTOR;
 
@@ -9094,11 +8756,6 @@ typedef struct _PACKEDEVENTINFO{
 #define REG_REFRESH_HIVE            (0x00000002L)   // Unwind changes to last flush
 #define REG_NO_LAZY_FLUSH           (0x00000004L)   // Never lazy flush this hive
 #define REG_FORCE_RESTORE           (0x00000008L)   // Force the restore process even when we have open handles on subkeys
-
-//
-// Unload Flags
-//
-#define REG_FORCE_UNLOAD            1
 
 // end_ntddk end_wdm end_nthal
 

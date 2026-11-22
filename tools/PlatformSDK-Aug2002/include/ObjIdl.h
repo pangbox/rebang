@@ -14292,7 +14292,6 @@ void __RPC_STUB IDummyHICONIncluder_Dummy_Stub(
 /* interface __MIDL_itf_objidl_0084 */
 /* [local] */ 
 
-#if defined USE_COM_CONTEXT_DEF || defined BUILDTYPE_COMSVCS || defined _OLE32_
 typedef DWORD CPFLAGS;
 
 typedef struct tagContextProperty
@@ -14904,7 +14903,6 @@ void __RPC_STUB IObjContext_Reserved7_Stub(
 /* interface __MIDL_itf_objidl_0087 */
 /* [local] */ 
 
-#endif
 #endif
 typedef 
 enum tagApplicationType

@@ -804,7 +804,6 @@ BOOLAPI InternetCombineUrlW(
 #define ICU_ESCAPE      0x80000000  // (un)escape URL characters
 #define ICU_USERNAME    0x40000000  // use internal username & password
 
-
 //
 // flags for InternetCanonicalizeUrl() and InternetCombineUrl()
 //
@@ -3579,65 +3578,24 @@ INTERNETAPI_(BOOL) InternetGetConnectedStateExW(
 
 
 
-#define  PROXY_AUTO_DETECT_TYPE_DHCP    1
-#define  PROXY_AUTO_DETECT_TYPE_DNS_A   2
-
-struct AutoProxyHelperFunctions;
-
-typedef struct AutoProxyHelperVtbl
-{
-    BOOL ( __stdcall *IsResolvable )(
-            LPSTR   lpszHost);
-
-    DWORD ( __stdcall *GetIPAddress )(
-           LPSTR   lpszIPAddress,
-           LPDWORD lpdwIPAddressSize);
-
-    DWORD ( __stdcall *ResolveHostName )( 
-           LPSTR   lpszHostName,
-           LPSTR   lpszIPAddress,
-           LPDWORD lpdwIPAddressSize);
-
-    BOOL ( __stdcall *IsInNet )( 
-            LPSTR   lpszIPAddress,
-            LPSTR   lpszDest,
-            LPSTR   lpszMask);
-
-}AutoProxyHelperVtbl;
-
-typedef struct
-{
-    DWORD dwStructSize;              // Size of struct
-    LPSTR lpszScriptBuffer;          // Buffer to Pass
-    DWORD dwScriptBufferSize;        // Size of buffer above
-} AUTO_PROXY_SCRIPT_BUFFER, *LPAUTO_PROXY_SCRIPT_BUFFER;
-
-typedef struct AutoProxyHelperFunctions
-{
-    const struct AutoProxyHelperVtbl * lpVtbl;
-} AutoProxyHelperFunctions;
-
-
-typedef BOOL ( CALLBACK *pfnInternetInitializeAutoProxyDll)(DWORD dwVersion,
-                           LPSTR lpszDownloadedTempFile,
-                           LPSTR lpszMime,
-                           AutoProxyHelperFunctions* lpAutoProxyCallbacks,
-                           LPAUTO_PROXY_SCRIPT_BUFFER lpAutoProxyScriptBuffer );
-
-typedef BOOL (CALLBACK *pfnInternetDeInitializeAutoProxyDll)(LPSTR lpszMime,
-                           DWORD dwReserved);
-
-typedef BOOL (CALLBACK *pfnInternetGetProxyInfo)(LPCSTR lpszUrl,
-                           DWORD dwUrlLength, 
-                           LPSTR lpszUrlHostName,
-                           DWORD dwUrlHostNameLength,
-                           LPSTR* lplpszProxyHostName,
-                           LPDWORD lpdwProxyHostNameLength);
-
 
 INTERNETAPI_(BOOL) InternetInitializeAutoProxyDll(
     DWORD dwReserved
     );
+
+INTERNETAPI_(BOOL) InternetDeInitializeAutoProxyDll(
+    IN LPSTR lpszMime,
+    IN DWORD dwReserved
+    );
+
+INTERNETAPI_(BOOL) InternetGetProxyInfo(
+    IN LPCSTR lpszUrl,
+    IN DWORD dwUrlLength,
+    IN LPSTR lpszUrlHostName,
+    IN DWORD dwUrlHostNameLength,
+    OUT LPSTR * lplpszProxyHostName,
+    OUT LPDWORD lpdwProxyHostNameLength
+    ) ;
 
 INTERNETAPI_(BOOL) DetectAutoProxyUrl(
     IN OUT LPSTR lpszAutoProxyUrl,

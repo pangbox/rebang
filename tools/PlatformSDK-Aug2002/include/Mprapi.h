@@ -767,8 +767,6 @@ PPP_INFO_2;
 #define RAS_FLAGS_RAS_CONNECTION        0x00000004
 #endif
 
-#define RAS_FLAGS_QUARANTINE_PRESENT    0x00000008
-
 typedef struct _RAS_CONNECTION_0
 {
     OUT HANDLE                  hConnection;

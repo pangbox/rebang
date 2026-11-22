@@ -625,7 +625,7 @@ typedef ULONG_PTR HCRYPTHASH;
 // Note that in Windows 2000 and later, private keys, once read from storage,
 // are cached in the associated HCRYPTPROV structure for subsequent use.
 //
-// In Server 2003 and XP SP1, new key caching behavior is available.  Keys
+// In .NET Server and XP SP1, new key caching behavior is available.  Keys
 // that have been read from storage and cached may now be considered "stale"
 // if a period of time has elapsed since the key was last used.  This forces
 // the key to be re-read from storage (which will make the DPAPI UI appear 
@@ -7525,12 +7525,12 @@ typedef struct _CERT_REGISTRY_STORE_ROAMING_PARA {
 // at HKLM\Software\Microsoft\Cryptography\IEDirtyFlags is set to 0x1
 // whenever a certificate is added to the registry store.
 //
-// Legacy definition, no longer supported after 01-May-02 (Server 2003)
+// Legacy definition, no longer supported after 01-May-02 (.Net Server)
 #define CERT_REGISTRY_STORE_MY_IE_DIRTY_FLAG    0x80000
 
 // Registry path to the subkey containing the "My" DWORD value to be set
 //
-// Legacy definition, no longer supported after 01-May-02 (Server 2003)
+// Legacy definition, no longer supported after 01-May-02 (.Net Server)
 #define CERT_IE_DIRTY_FLAGS_REGPATH \
     L"Software\\Microsoft\\Cryptography\\IEDirtyFlags"
 
@@ -13908,7 +13908,7 @@ typedef PCRYPT_PASSWORD_CREDENTIALSA PCRYPT_PASSWORD_CREDENTIALS;
 // definition
 #define SCHEME_OID_RETRIEVE_ENCODED_OBJECT_FUNC "SchemeDllRetrieveEncodedObject"
 
-// 2-8-02 Server 2003 changed to use UNICODE Url strings instead of multibyte
+// 2-8-02 .NET Server changed to use UNICODE Url strings instead of multibyte
 #define SCHEME_OID_RETRIEVE_ENCODED_OBJECTW_FUNC "SchemeDllRetrieveEncodedObjectW"
 
 typedef VOID (WINAPI *PFN_FREE_ENCODED_OBJECT_FUNC) (
@@ -13918,7 +13918,7 @@ typedef VOID (WINAPI *PFN_FREE_ENCODED_OBJECT_FUNC) (
     );
 
 //
-// SchemeDllRetrieveEncodedObject was replaced in Server 2003 with
+// SchemeDllRetrieveEncodedObject was replaced in .NET Server with
 // the following. (Changed to use UNICODE Url Strings.)
 //
 

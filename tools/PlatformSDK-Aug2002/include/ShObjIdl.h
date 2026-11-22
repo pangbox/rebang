@@ -1,12 +1,13 @@
 
+#pragma warning( disable: 4049 )  /* more than 64k source lines */
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */
 
 
- /* File created by MIDL compiler version 6.00.0361 */
+ /* File created by MIDL compiler version 6.00.0347 */
 /* Compiler settings for shobjidl.idl:
     Oicf, W1, Zp8, env=Win32 (32b run)
-    protocol : dce , ms_ext, c_ext, robust
+    protocol : dce , ms_ext, c_ext
     error checks: allocation ref bounds_check enum stub_data 
     VC __declspec() decoration level: 
          __declspec(uuid()), __declspec(selectany), __declspec(novtable)
@@ -14,12 +15,10 @@
 */
 //@@MIDL_FILE_HEADING(  )
 
-#pragma warning( disable: 4049 )  /* more than 64k source lines */
-
 
 /* verify that the <rpcndr.h> version is high enough to compile this file*/
 #ifndef __REQUIRED_RPCNDR_H_VERSION__
-#define __REQUIRED_RPCNDR_H_VERSION__ 475
+#define __REQUIRED_RPCNDR_H_VERSION__ 440
 #endif
 
 #include "rpc.h"
@@ -277,6 +276,12 @@ typedef interface ICDBurn ICDBurn;
 #endif 	/* __ICDBurn_FWD_DEFINED__ */
 
 
+#ifndef __IAddressBarParser_FWD_DEFINED__
+#define __IAddressBarParser_FWD_DEFINED__
+typedef interface IAddressBarParser IAddressBarParser;
+#endif 	/* __IAddressBarParser_FWD_DEFINED__ */
+
+
 #ifndef __IWizardSite_FWD_DEFINED__
 #define __IWizardSite_FWD_DEFINED__
 typedef interface IWizardSite IWizardSite;
@@ -325,10 +330,10 @@ typedef interface IPassportWizard IPassportWizard;
 #endif 	/* __IPassportWizard_FWD_DEFINED__ */
 
 
-#ifndef __ICDBurnExt_FWD_DEFINED__
-#define __ICDBurnExt_FWD_DEFINED__
-typedef interface ICDBurnExt ICDBurnExt;
-#endif 	/* __ICDBurnExt_FWD_DEFINED__ */
+#ifndef __IContextMenuSite_FWD_DEFINED__
+#define __IContextMenuSite_FWD_DEFINED__
+typedef interface IContextMenuSite IContextMenuSite;
+#endif 	/* __IContextMenuSite_FWD_DEFINED__ */
 
 
 #ifndef __IDVGetEnum_FWD_DEFINED__
@@ -409,34 +414,10 @@ typedef interface IDefViewSafety IDefViewSafety;
 #endif 	/* __IDefViewSafety_FWD_DEFINED__ */
 
 
-#ifndef __IContextMenuSite_FWD_DEFINED__
-#define __IContextMenuSite_FWD_DEFINED__
-typedef interface IContextMenuSite IContextMenuSite;
-#endif 	/* __IContextMenuSite_FWD_DEFINED__ */
-
-
-#ifndef __IDelegateFolder_FWD_DEFINED__
-#define __IDelegateFolder_FWD_DEFINED__
-typedef interface IDelegateFolder IDelegateFolder;
-#endif 	/* __IDelegateFolder_FWD_DEFINED__ */
-
-
-#ifndef __IBrowserFrameOptions_FWD_DEFINED__
-#define __IBrowserFrameOptions_FWD_DEFINED__
-typedef interface IBrowserFrameOptions IBrowserFrameOptions;
-#endif 	/* __IBrowserFrameOptions_FWD_DEFINED__ */
-
-
-#ifndef __IShellMenuCallback_FWD_DEFINED__
-#define __IShellMenuCallback_FWD_DEFINED__
-typedef interface IShellMenuCallback IShellMenuCallback;
-#endif 	/* __IShellMenuCallback_FWD_DEFINED__ */
-
-
-#ifndef __IShellMenu_FWD_DEFINED__
-#define __IShellMenu_FWD_DEFINED__
-typedef interface IShellMenu IShellMenu;
-#endif 	/* __IShellMenu_FWD_DEFINED__ */
+#ifndef __ICDBurnExt_FWD_DEFINED__
+#define __ICDBurnExt_FWD_DEFINED__
+typedef interface ICDBurnExt ICDBurnExt;
+#endif 	/* __ICDBurnExt_FWD_DEFINED__ */
 
 
 #ifndef __QueryCancelAutoPlay_FWD_DEFINED__
@@ -617,6 +598,18 @@ typedef struct CDBurn CDBurn;
 #endif /* __cplusplus */
 
 #endif 	/* __CDBurn_FWD_DEFINED__ */
+
+
+#ifndef __AddressBarParser_FWD_DEFINED__
+#define __AddressBarParser_FWD_DEFINED__
+
+#ifdef __cplusplus
+typedef class AddressBarParser AddressBarParser;
+#else
+typedef struct AddressBarParser AddressBarParser;
+#endif /* __cplusplus */
+
+#endif 	/* __AddressBarParser_FWD_DEFINED__ */
 
 
 #ifndef __TaskbarList_FWD_DEFINED__
@@ -872,7 +865,7 @@ void __RPC_STUB IPersistFolder_Initialize_Stub(
 #endif 	/* __IPersistFolder_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0196 */
+/* interface __MIDL_itf_shobjidl_0192 */
 /* [local] */ 
 
 typedef IPersistFolder *LPPERSISTFOLDER;
@@ -880,8 +873,8 @@ typedef IPersistFolder *LPPERSISTFOLDER;
 #if (_WIN32_IE >= 0x0400)
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0196_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0196_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0192_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0192_v0_0_s_ifspec;
 
 #ifndef __IPersistFolder2_INTERFACE_DEFINED__
 #define __IPersistFolder2_INTERFACE_DEFINED__
@@ -989,7 +982,7 @@ void __RPC_STUB IPersistFolder2_GetCurFolder_Stub(
 #endif 	/* __IPersistFolder2_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0197 */
+/* interface __MIDL_itf_shobjidl_0193 */
 /* [local] */ 
 
 typedef IPersistFolder2 *LPPERSISTFOLDER2;
@@ -997,8 +990,8 @@ typedef IPersistFolder2 *LPPERSISTFOLDER2;
 #endif
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0197_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0197_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0193_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0193_v0_0_s_ifspec;
 
 #ifndef __IPersistIDList_INTERFACE_DEFINED__
 #define __IPersistIDList_INTERFACE_DEFINED__
@@ -1279,7 +1272,7 @@ void __RPC_STUB IEnumIDList_Clone_Stub(
 #endif 	/* __IEnumIDList_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0199 */
+/* interface __MIDL_itf_shobjidl_0195 */
 /* [local] */ 
 
 typedef IEnumIDList *LPENUMIDLIST;
@@ -1352,8 +1345,8 @@ typedef ULONG SFGAOF;
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0199_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0199_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0195_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0195_v0_0_s_ifspec;
 
 #ifndef __IShellFolder_INTERFACE_DEFINED__
 #define __IShellFolder_INTERFACE_DEFINED__
@@ -1733,7 +1726,7 @@ void __RPC_STUB IShellFolder_SetNameOf_Stub(
 #endif 	/* __IShellFolder_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0200 */
+/* interface __MIDL_itf_shobjidl_0196 */
 /* [local] */ 
 
 typedef IShellFolder *LPSHELLFOLDER;
@@ -1753,8 +1746,8 @@ typedef struct IEnumExtraSearch *LPENUMEXTRASEARCH;
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0200_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0200_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0196_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0196_v0_0_s_ifspec;
 
 #ifndef __IEnumExtraSearch_INTERFACE_DEFINED__
 #define __IEnumExtraSearch_INTERFACE_DEFINED__
@@ -1915,11 +1908,11 @@ void __RPC_STUB IEnumExtraSearch_Clone_Stub(
 #endif 	/* __IEnumExtraSearch_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0201 */
+/* interface __MIDL_itf_shobjidl_0197 */
 /* [local] */ 
 
 typedef /* [public][v1_enum] */ 
-enum __MIDL___MIDL_itf_shobjidl_0201_0001
+enum __MIDL___MIDL_itf_shobjidl_0197_0001
     {	SHCOLSTATE_TYPE_STR	= 0x1,
 	SHCOLSTATE_TYPE_INT	= 0x2,
 	SHCOLSTATE_TYPE_DATE	= 0x3,
@@ -1934,20 +1927,20 @@ enum __MIDL___MIDL_itf_shobjidl_0201_0001
 
 typedef DWORD SHCOLSTATEF;
 
-typedef /* [public][public][public][public][public][public][public] */ struct __MIDL___MIDL_itf_shobjidl_0201_0002
+typedef /* [public][public][public][public][public][public][public] */ struct __MIDL___MIDL_itf_shobjidl_0197_0002
     {
     GUID fmtid;
     DWORD pid;
     } 	SHCOLUMNID;
 
-typedef struct __MIDL___MIDL_itf_shobjidl_0201_0002 *LPSHCOLUMNID;
+typedef struct __MIDL___MIDL_itf_shobjidl_0197_0002 *LPSHCOLUMNID;
 
 typedef const SHCOLUMNID *LPCSHCOLUMNID;
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0201_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0201_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0197_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0197_v0_0_s_ifspec;
 
 #ifndef __IShellFolder2_INTERFACE_DEFINED__
 #define __IShellFolder2_INTERFACE_DEFINED__
@@ -2296,14 +2289,14 @@ void __RPC_STUB IShellFolder2_MapColumnToSCID_Stub(
 #endif 	/* __IShellFolder2_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0202 */
+/* interface __MIDL_itf_shobjidl_0198 */
 /* [local] */ 
 
 #endif // _WIN32_IE >= 0x0500)
 typedef char *LPVIEWSETTINGS;
 
 typedef /* [public][v1_enum] */ 
-enum __MIDL___MIDL_itf_shobjidl_0202_0001
+enum __MIDL___MIDL_itf_shobjidl_0198_0001
     {	FWF_AUTOARRANGE	= 0x1,
 	FWF_ABBREVIATEDNAMES	= 0x2,
 	FWF_SNAPTOGRID	= 0x4,
@@ -2326,7 +2319,7 @@ enum __MIDL___MIDL_itf_shobjidl_0202_0001
     } 	FOLDERFLAGS;
 
 typedef /* [public][v1_enum] */ 
-enum __MIDL___MIDL_itf_shobjidl_0202_0002
+enum __MIDL___MIDL_itf_shobjidl_0198_0002
     {	FVM_FIRST	= 1,
 	FVM_ICON	= 1,
 	FVM_SMALLICON	= 2,
@@ -2338,7 +2331,7 @@ enum __MIDL___MIDL_itf_shobjidl_0202_0002
 	FVM_LAST	= 7
     } 	FOLDERVIEWMODE;
 
-typedef /* [public][public][public][public][public][public][public][public][public] */ struct __MIDL___MIDL_itf_shobjidl_0202_0003
+typedef /* [public][public][public][public][public][public][public][public][public] */ struct __MIDL___MIDL_itf_shobjidl_0198_0003
     {
     UINT ViewMode;
     UINT fFlags;
@@ -2364,7 +2357,7 @@ typedef FOLDERSETTINGS *PFOLDERSETTINGS;
 typedef UINT SVSIF;
 
 typedef /* [public][v1_enum] */ 
-enum __MIDL___MIDL_itf_shobjidl_0202_0004
+enum __MIDL___MIDL_itf_shobjidl_0198_0004
     {	SVGIO_BACKGROUND	= 0,
 	SVGIO_SELECTION	= 0x1,
 	SVGIO_ALLVIEW	= 0x2,
@@ -2374,7 +2367,7 @@ enum __MIDL___MIDL_itf_shobjidl_0202_0004
     } 	SVGIO;
 
 typedef /* [public][v1_enum] */ 
-enum __MIDL___MIDL_itf_shobjidl_0202_0005
+enum __MIDL___MIDL_itf_shobjidl_0198_0005
     {	SVUIA_DEACTIVATE	= 0,
 	SVUIA_ACTIVATE_NOFOCUS	= 1,
 	SVUIA_ACTIVATE_FOCUS	= 2,
@@ -2394,8 +2387,8 @@ typedef LPFNADDPROPSHEETPAGE LPFNSVADDPROPSHEETPAGE;
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0202_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0202_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0198_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0198_v0_0_s_ifspec;
 
 #ifndef __IShellView_INTERFACE_DEFINED__
 #define __IShellView_INTERFACE_DEFINED__
@@ -3428,7 +3421,7 @@ void __RPC_STUB IFolderView_SelectAndPositionItems_Stub(
 #endif 	/* __IFolderView_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0205 */
+/* interface __MIDL_itf_shobjidl_0201 */
 /* [local] */ 
 
 #define SID_SFolderView IID_IFolderView    // folder view, usuaally IFolderView
@@ -3437,8 +3430,8 @@ void __RPC_STUB IFolderView_SelectAndPositionItems_Stub(
 #endif
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0205_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0205_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0201_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0201_v0_0_s_ifspec;
 
 #ifndef __IFolderFilterSite_INTERFACE_DEFINED__
 #define __IFolderFilterSite_INTERFACE_DEFINED__
@@ -3657,7 +3650,7 @@ void __RPC_STUB IFolderFilter_GetEnumFlags_Stub(
 #endif 	/* __IFolderFilter_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0207 */
+/* interface __MIDL_itf_shobjidl_0203 */
 /* [local] */ 
 
 #define SBSP_DEFBROWSER         0x0000
@@ -3695,8 +3688,8 @@ typedef LPTBBUTTON LPTBBUTTONSB;
 #endif //_NEVER_
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0207_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0207_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0203_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0203_v0_0_s_ifspec;
 
 #ifndef __IShellBrowser_INTERFACE_DEFINED__
 #define __IShellBrowser_INTERFACE_DEFINED__
@@ -4106,15 +4099,15 @@ void __RPC_STUB IShellBrowser_SetToolbarItems_Stub(
 #endif 	/* __IShellBrowser_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0208 */
+/* interface __MIDL_itf_shobjidl_0204 */
 /* [local] */ 
 
 typedef IShellBrowser *LPSHELLBROWSER;
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0208_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0208_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0204_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0204_v0_0_s_ifspec;
 
 #ifndef __IProfferService_INTERFACE_DEFINED__
 #define __IProfferService_INTERFACE_DEFINED__
@@ -4234,25 +4227,25 @@ void __RPC_STUB IProfferService_RevokeService_Stub(
 #endif 	/* __IProfferService_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0209 */
+/* interface __MIDL_itf_shobjidl_0205 */
 /* [local] */ 
 
 #define SID_SProfferService IID_IProfferService    // nearest service that you can proffer to
 typedef /* [public][public][v1_enum] */ 
-enum __MIDL___MIDL_itf_shobjidl_0209_0001
+enum __MIDL___MIDL_itf_shobjidl_0205_0001
     {	PUIFNF_DEFAULT	= 0,
 	PUIFNF_MNEMONIC	= 0x1
     } 	PROPERTYUI_NAME_FLAGS;
 
 typedef /* [public][public][v1_enum] */ 
-enum __MIDL___MIDL_itf_shobjidl_0209_0002
+enum __MIDL___MIDL_itf_shobjidl_0205_0002
     {	PUIF_DEFAULT	= 0,
 	PUIF_RIGHTALIGN	= 0x1,
 	PUIF_NOLABELININFOTIP	= 0x2
     } 	PROPERTYUI_FLAGS;
 
 typedef /* [public][public][v1_enum] */ 
-enum __MIDL___MIDL_itf_shobjidl_0209_0003
+enum __MIDL___MIDL_itf_shobjidl_0205_0003
     {	PUIFFDF_DEFAULT	= 0,
 	PUIFFDF_RIGHTTOLEFT	= 0x1,
 	PUIFFDF_SHORTFORMAT	= 0x2,
@@ -4263,8 +4256,8 @@ enum __MIDL___MIDL_itf_shobjidl_0209_0003
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0209_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0209_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0205_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0205_v0_0_s_ifspec;
 
 #ifndef __IPropertyUI_INTERFACE_DEFINED__
 #define __IPropertyUI_INTERFACE_DEFINED__
@@ -4588,14 +4581,14 @@ void __RPC_STUB IPropertyUI_GetHelpInfo_Stub(
 #endif 	/* __IPropertyUI_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0210 */
+/* interface __MIDL_itf_shobjidl_0206 */
 /* [local] */ 
 
 #if (_WIN32_IE >= 0x0500)
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0210_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0210_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0206_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0206_v0_0_s_ifspec;
 
 #ifndef __ICategoryProvider_INTERFACE_DEFINED__
 #define __ICategoryProvider_INTERFACE_DEFINED__
@@ -4815,23 +4808,23 @@ void __RPC_STUB ICategoryProvider_CreateCategory_Stub(
 #endif 	/* __ICategoryProvider_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0211 */
+/* interface __MIDL_itf_shobjidl_0207 */
 /* [local] */ 
 
 typedef /* [public][public][public][v1_enum] */ 
-enum __MIDL___MIDL_itf_shobjidl_0211_0001
+enum __MIDL___MIDL_itf_shobjidl_0207_0001
     {	CATINFO_NORMAL	= 0,
 	CATINFO_COLLAPSED	= 0x1,
 	CATINFO_HIDDEN	= 0x2
     } 	CATEGORYINFO_FLAGS;
 
 typedef /* [public][public][v1_enum] */ 
-enum __MIDL___MIDL_itf_shobjidl_0211_0002
+enum __MIDL___MIDL_itf_shobjidl_0207_0002
     {	CATSORT_DEFAULT	= 0,
 	CATSORT_NAME	= 0x1
     } 	CATSORT_FLAGS;
 
-typedef /* [public][public] */ struct __MIDL___MIDL_itf_shobjidl_0211_0003
+typedef /* [public][public] */ struct __MIDL___MIDL_itf_shobjidl_0207_0003
     {
     CATEGORYINFO_FLAGS cif;
     WCHAR wszName[ 260 ];
@@ -4839,8 +4832,8 @@ typedef /* [public][public] */ struct __MIDL___MIDL_itf_shobjidl_0211_0003
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0211_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0211_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0207_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0207_v0_0_s_ifspec;
 
 #ifndef __ICategorizer_INTERFACE_DEFINED__
 #define __ICategorizer_INTERFACE_DEFINED__
@@ -5016,7 +5009,7 @@ void __RPC_STUB ICategorizer_CompareCategory_Stub(
 #endif 	/* __ICategorizer_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0212 */
+/* interface __MIDL_itf_shobjidl_0208 */
 /* [local] */ 
 
 #endif // (_WIN32_IE >= 0x0500)
@@ -5026,7 +5019,7 @@ void __RPC_STUB ICategorizer_CompareCategory_Stub(
 #define IShellLink      IShellLinkA
 #endif
 typedef /* [public] */ 
-enum __MIDL___MIDL_itf_shobjidl_0212_0001
+enum __MIDL___MIDL_itf_shobjidl_0208_0001
     {	SLR_NO_UI	= 0x1,
 	SLR_ANY_MATCH	= 0x2,
 	SLR_UPDATE	= 0x4,
@@ -5039,7 +5032,7 @@ enum __MIDL___MIDL_itf_shobjidl_0212_0001
     } 	SLR_FLAGS;
 
 typedef /* [public] */ 
-enum __MIDL___MIDL_itf_shobjidl_0212_0002
+enum __MIDL___MIDL_itf_shobjidl_0208_0002
     {	SLGP_SHORTPATH	= 0x1,
 	SLGP_UNCPRIORITY	= 0x2,
 	SLGP_RAWPATH	= 0x4
@@ -5047,8 +5040,8 @@ enum __MIDL___MIDL_itf_shobjidl_0212_0002
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0212_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0212_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0208_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0208_v0_0_s_ifspec;
 
 #ifndef __IShellLinkA_INTERFACE_DEFINED__
 #define __IShellLinkA_INTERFACE_DEFINED__
@@ -6319,7 +6312,7 @@ void __RPC_STUB IHWEventHandler_HandleEventWithContent_Stub(
 #endif 	/* __IHWEventHandler_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0216 */
+/* interface __MIDL_itf_shobjidl_0212 */
 /* [local] */ 
 
 #define ARCONTENT_AUTORUNINF         0x00000002
@@ -6333,8 +6326,8 @@ void __RPC_STUB IHWEventHandler_HandleEventWithContent_Stub(
 #define ARCONTENT_AUTOPLAYVIDEO      0x00000200
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0216_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0216_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0212_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0212_v0_0_s_ifspec;
 
 #ifndef __IQueryCancelAutoPlay_INTERFACE_DEFINED__
 #define __IQueryCancelAutoPlay_INTERFACE_DEFINED__
@@ -6766,15 +6759,15 @@ void __RPC_STUB IShellExtInit_Initialize_Stub(
 #endif 	/* __IShellExtInit_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0219 */
+/* interface __MIDL_itf_shobjidl_0215 */
 /* [local] */ 
 
 typedef IShellExtInit *LPSHELLEXTINIT;
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0219_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0219_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0215_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0215_v0_0_s_ifspec;
 
 #ifndef __IShellPropSheetExt_INTERFACE_DEFINED__
 #define __IShellPropSheetExt_INTERFACE_DEFINED__
@@ -6903,15 +6896,15 @@ void __RPC_STUB IShellPropSheetExt_ReplacePage_Stub(
 #endif 	/* __IShellPropSheetExt_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0220 */
+/* interface __MIDL_itf_shobjidl_0216 */
 /* [local] */ 
 
 typedef IShellPropSheetExt *LPSHELLPROPSHEETEXT;
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0220_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0220_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0216_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0216_v0_0_s_ifspec;
 
 #ifndef __IRemoteComputer_INTERFACE_DEFINED__
 #define __IRemoteComputer_INTERFACE_DEFINED__
@@ -7407,14 +7400,14 @@ void __RPC_STUB IItemNameLimits_GetMaxLength_Stub(
 #endif 	/* __IItemNameLimits_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0224 */
+/* interface __MIDL_itf_shobjidl_0220 */
 /* [local] */ 
 
 #define SNCF_REFRESHLIST 0x00000001  // refresh the list (eg. from F5 or opening a folder)
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0224_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0224_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0220_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0220_v0_0_s_ifspec;
 
 #ifndef __INetCrawler_INTERFACE_DEFINED__
 #define __INetCrawler_INTERFACE_DEFINED__
@@ -7506,7 +7499,7 @@ void __RPC_STUB INetCrawler_Update_Stub(
 #endif 	/* __INetCrawler_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0225 */
+/* interface __MIDL_itf_shobjidl_0221 */
 /* [local] */ 
 
 #if (_WIN32_IE >= 0x0400)
@@ -7526,8 +7519,8 @@ void __RPC_STUB INetCrawler_Update_Stub(
 #define IEIFLAG_REFRESH     0x0400      // returned from the extractor if it would like to have Refresh Thumbnail available
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0225_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0225_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0221_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0221_v0_0_s_ifspec;
 
 #ifndef __IExtractImage_INTERFACE_DEFINED__
 #define __IExtractImage_INTERFACE_DEFINED__
@@ -7656,7 +7649,7 @@ void __RPC_STUB IExtractImage_Extract_Stub(
 #endif 	/* __IExtractImage_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0226 */
+/* interface __MIDL_itf_shobjidl_0222 */
 /* [local] */ 
 
 typedef IExtractImage *LPEXTRACTIMAGE;
@@ -7665,8 +7658,8 @@ typedef IExtractImage *LPEXTRACTIMAGE;
 #if (_WIN32_IE >= 0x0500)
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0226_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0226_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0222_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0222_v0_0_s_ifspec;
 
 #ifndef __IExtractImage2_INTERFACE_DEFINED__
 #define __IExtractImage2_INTERFACE_DEFINED__
@@ -7778,7 +7771,7 @@ void __RPC_STUB IExtractImage2_GetDateStamp_Stub(
 #endif 	/* __IExtractImage2_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0227 */
+/* interface __MIDL_itf_shobjidl_0223 */
 /* [local] */ 
 
 typedef IExtractImage2 *LPEXTRACTIMAGE2;
@@ -7787,8 +7780,8 @@ typedef IExtractImage2 *LPEXTRACTIMAGE2;
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0227_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0227_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0223_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0223_v0_0_s_ifspec;
 
 #ifndef __IUserEventTimerCallback_INTERFACE_DEFINED__
 #define __IUserEventTimerCallback_INTERFACE_DEFINED__
@@ -7883,14 +7876,14 @@ void __RPC_STUB IUserEventTimerCallback_UserEventTimerProc_Stub(
 #endif 	/* __IUserEventTimerCallback_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0228 */
+/* interface __MIDL_itf_shobjidl_0224 */
 /* [local] */ 
 
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0228_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0228_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0224_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0224_v0_0_s_ifspec;
 
 #ifndef __IUserEventTimer_INTERFACE_DEFINED__
 #define __IUserEventTimer_INTERFACE_DEFINED__
@@ -8224,7 +8217,7 @@ void __RPC_STUB IDockingWindow_ResizeBorderDW_Stub(
 #endif 	/* __IDockingWindow_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0230 */
+/* interface __MIDL_itf_shobjidl_0226 */
 /* [local] */ 
 
 #define DBIM_MINSIZE    0x0001
@@ -8235,7 +8228,7 @@ void __RPC_STUB IDockingWindow_ResizeBorderDW_Stub(
 #define DBIM_MODEFLAGS  0x0020
 #define DBIM_BKCOLOR    0x0040
 #include <pshpack8.h>
-typedef /* [public][public] */ struct __MIDL___MIDL_itf_shobjidl_0230_0001
+typedef /* [public][public] */ struct __MIDL___MIDL_itf_shobjidl_0226_0001
     {
     DWORD dwMask;
     POINTL ptMinSize;
@@ -8264,7 +8257,7 @@ typedef /* [public][public] */ struct __MIDL___MIDL_itf_shobjidl_0230_0001
 #define DBIF_VIEWMODE_FLOATING       0x0002
 #define DBIF_VIEWMODE_TRANSPARENT    0x0004
 
-enum __MIDL___MIDL_itf_shobjidl_0230_0002
+enum __MIDL___MIDL_itf_shobjidl_0226_0002
     {	DBID_BANDINFOCHANGED	= 0,
 	DBID_SHOWONLY	= 1,
 	DBID_MAXIMIZEBAND	= 2,
@@ -8279,8 +8272,8 @@ enum __MIDL___MIDL_itf_shobjidl_0230_0002
 #define CGID_DeskBand IID_IDeskBand
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0230_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0230_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0226_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0226_v0_0_s_ifspec;
 
 #ifndef __IDeskBand_INTERFACE_DEFINED__
 #define __IDeskBand_INTERFACE_DEFINED__
@@ -8857,15 +8850,277 @@ void __RPC_STUB ICDBurn_HasRecordableDrive_Stub(
 #endif 	/* __ICDBurn_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0234 */
+#ifndef __IAddressBarParser_INTERFACE_DEFINED__
+#define __IAddressBarParser_INTERFACE_DEFINED__
+
+/* interface IAddressBarParser */
+/* [unique][object][uuid] */ 
+
+
+EXTERN_C const IID IID_IAddressBarParser;
+
+#if defined(__cplusplus) && !defined(CINTERFACE)
+    
+    MIDL_INTERFACE("C9D81948-443A-40C7-945C-5E171B8C66B4")
+    IAddressBarParser : public IUnknown
+    {
+    public:
+        virtual HRESULT STDMETHODCALLTYPE ParseFromOutsideSource( 
+            /* [string][in] */ LPCWSTR pcszUrlIn,
+            /* [in] */ DWORD dwParseFlags,
+            /* [out] */ BOOL *pfWasCorrected) = 0;
+        
+        virtual HRESULT STDMETHODCALLTYPE GetUrl( 
+            /* [size_is][out] */ LPWSTR pszUrlOut,
+            /* [in] */ DWORD cchUrlOutSize) = 0;
+        
+        virtual HRESULT STDMETHODCALLTYPE SetUrl( 
+            /* [string][in] */ LPCWSTR pcszUrlIn,
+            /* [in] */ DWORD dwGenType) = 0;
+        
+        virtual HRESULT STDMETHODCALLTYPE GetDisplayName( 
+            /* [size_is][out] */ LPWSTR pszUrlOut,
+            /* [in] */ DWORD cchUrlOutSize) = 0;
+        
+        virtual HRESULT STDMETHODCALLTYPE GetPidl( 
+            /* [out] */ LPITEMIDLIST *ppidl) = 0;
+        
+        virtual HRESULT STDMETHODCALLTYPE SetPidl( 
+            /* [in] */ LPCITEMIDLIST pidl) = 0;
+        
+        virtual HRESULT STDMETHODCALLTYPE GetArgs( 
+            /* [size_is][out] */ LPWSTR pszArgsOut,
+            /* [in] */ DWORD cchArgsOutSize) = 0;
+        
+        virtual HRESULT STDMETHODCALLTYPE AddPath( 
+            /* [in] */ LPCITEMIDLIST pidl) = 0;
+        
+    };
+    
+#else 	/* C style interface */
+
+    typedef struct IAddressBarParserVtbl
+    {
+        BEGIN_INTERFACE
+        
+        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
+            IAddressBarParser * This,
+            /* [in] */ REFIID riid,
+            /* [iid_is][out] */ void **ppvObject);
+        
+        ULONG ( STDMETHODCALLTYPE *AddRef )( 
+            IAddressBarParser * This);
+        
+        ULONG ( STDMETHODCALLTYPE *Release )( 
+            IAddressBarParser * This);
+        
+        HRESULT ( STDMETHODCALLTYPE *ParseFromOutsideSource )( 
+            IAddressBarParser * This,
+            /* [string][in] */ LPCWSTR pcszUrlIn,
+            /* [in] */ DWORD dwParseFlags,
+            /* [out] */ BOOL *pfWasCorrected);
+        
+        HRESULT ( STDMETHODCALLTYPE *GetUrl )( 
+            IAddressBarParser * This,
+            /* [size_is][out] */ LPWSTR pszUrlOut,
+            /* [in] */ DWORD cchUrlOutSize);
+        
+        HRESULT ( STDMETHODCALLTYPE *SetUrl )( 
+            IAddressBarParser * This,
+            /* [string][in] */ LPCWSTR pcszUrlIn,
+            /* [in] */ DWORD dwGenType);
+        
+        HRESULT ( STDMETHODCALLTYPE *GetDisplayName )( 
+            IAddressBarParser * This,
+            /* [size_is][out] */ LPWSTR pszUrlOut,
+            /* [in] */ DWORD cchUrlOutSize);
+        
+        HRESULT ( STDMETHODCALLTYPE *GetPidl )( 
+            IAddressBarParser * This,
+            /* [out] */ LPITEMIDLIST *ppidl);
+        
+        HRESULT ( STDMETHODCALLTYPE *SetPidl )( 
+            IAddressBarParser * This,
+            /* [in] */ LPCITEMIDLIST pidl);
+        
+        HRESULT ( STDMETHODCALLTYPE *GetArgs )( 
+            IAddressBarParser * This,
+            /* [size_is][out] */ LPWSTR pszArgsOut,
+            /* [in] */ DWORD cchArgsOutSize);
+        
+        HRESULT ( STDMETHODCALLTYPE *AddPath )( 
+            IAddressBarParser * This,
+            /* [in] */ LPCITEMIDLIST pidl);
+        
+        END_INTERFACE
+    } IAddressBarParserVtbl;
+
+    interface IAddressBarParser
+    {
+        CONST_VTBL struct IAddressBarParserVtbl *lpVtbl;
+    };
+
+    
+
+#ifdef COBJMACROS
+
+
+#define IAddressBarParser_QueryInterface(This,riid,ppvObject)	\
+    (This)->lpVtbl -> QueryInterface(This,riid,ppvObject)
+
+#define IAddressBarParser_AddRef(This)	\
+    (This)->lpVtbl -> AddRef(This)
+
+#define IAddressBarParser_Release(This)	\
+    (This)->lpVtbl -> Release(This)
+
+
+#define IAddressBarParser_ParseFromOutsideSource(This,pcszUrlIn,dwParseFlags,pfWasCorrected)	\
+    (This)->lpVtbl -> ParseFromOutsideSource(This,pcszUrlIn,dwParseFlags,pfWasCorrected)
+
+#define IAddressBarParser_GetUrl(This,pszUrlOut,cchUrlOutSize)	\
+    (This)->lpVtbl -> GetUrl(This,pszUrlOut,cchUrlOutSize)
+
+#define IAddressBarParser_SetUrl(This,pcszUrlIn,dwGenType)	\
+    (This)->lpVtbl -> SetUrl(This,pcszUrlIn,dwGenType)
+
+#define IAddressBarParser_GetDisplayName(This,pszUrlOut,cchUrlOutSize)	\
+    (This)->lpVtbl -> GetDisplayName(This,pszUrlOut,cchUrlOutSize)
+
+#define IAddressBarParser_GetPidl(This,ppidl)	\
+    (This)->lpVtbl -> GetPidl(This,ppidl)
+
+#define IAddressBarParser_SetPidl(This,pidl)	\
+    (This)->lpVtbl -> SetPidl(This,pidl)
+
+#define IAddressBarParser_GetArgs(This,pszArgsOut,cchArgsOutSize)	\
+    (This)->lpVtbl -> GetArgs(This,pszArgsOut,cchArgsOutSize)
+
+#define IAddressBarParser_AddPath(This,pidl)	\
+    (This)->lpVtbl -> AddPath(This,pidl)
+
+#endif /* COBJMACROS */
+
+
+#endif 	/* C style interface */
+
+
+
+HRESULT STDMETHODCALLTYPE IAddressBarParser_ParseFromOutsideSource_Proxy( 
+    IAddressBarParser * This,
+    /* [string][in] */ LPCWSTR pcszUrlIn,
+    /* [in] */ DWORD dwParseFlags,
+    /* [out] */ BOOL *pfWasCorrected);
+
+
+void __RPC_STUB IAddressBarParser_ParseFromOutsideSource_Stub(
+    IRpcStubBuffer *This,
+    IRpcChannelBuffer *_pRpcChannelBuffer,
+    PRPC_MESSAGE _pRpcMessage,
+    DWORD *_pdwStubPhase);
+
+
+HRESULT STDMETHODCALLTYPE IAddressBarParser_GetUrl_Proxy( 
+    IAddressBarParser * This,
+    /* [size_is][out] */ LPWSTR pszUrlOut,
+    /* [in] */ DWORD cchUrlOutSize);
+
+
+void __RPC_STUB IAddressBarParser_GetUrl_Stub(
+    IRpcStubBuffer *This,
+    IRpcChannelBuffer *_pRpcChannelBuffer,
+    PRPC_MESSAGE _pRpcMessage,
+    DWORD *_pdwStubPhase);
+
+
+HRESULT STDMETHODCALLTYPE IAddressBarParser_SetUrl_Proxy( 
+    IAddressBarParser * This,
+    /* [string][in] */ LPCWSTR pcszUrlIn,
+    /* [in] */ DWORD dwGenType);
+
+
+void __RPC_STUB IAddressBarParser_SetUrl_Stub(
+    IRpcStubBuffer *This,
+    IRpcChannelBuffer *_pRpcChannelBuffer,
+    PRPC_MESSAGE _pRpcMessage,
+    DWORD *_pdwStubPhase);
+
+
+HRESULT STDMETHODCALLTYPE IAddressBarParser_GetDisplayName_Proxy( 
+    IAddressBarParser * This,
+    /* [size_is][out] */ LPWSTR pszUrlOut,
+    /* [in] */ DWORD cchUrlOutSize);
+
+
+void __RPC_STUB IAddressBarParser_GetDisplayName_Stub(
+    IRpcStubBuffer *This,
+    IRpcChannelBuffer *_pRpcChannelBuffer,
+    PRPC_MESSAGE _pRpcMessage,
+    DWORD *_pdwStubPhase);
+
+
+HRESULT STDMETHODCALLTYPE IAddressBarParser_GetPidl_Proxy( 
+    IAddressBarParser * This,
+    /* [out] */ LPITEMIDLIST *ppidl);
+
+
+void __RPC_STUB IAddressBarParser_GetPidl_Stub(
+    IRpcStubBuffer *This,
+    IRpcChannelBuffer *_pRpcChannelBuffer,
+    PRPC_MESSAGE _pRpcMessage,
+    DWORD *_pdwStubPhase);
+
+
+HRESULT STDMETHODCALLTYPE IAddressBarParser_SetPidl_Proxy( 
+    IAddressBarParser * This,
+    /* [in] */ LPCITEMIDLIST pidl);
+
+
+void __RPC_STUB IAddressBarParser_SetPidl_Stub(
+    IRpcStubBuffer *This,
+    IRpcChannelBuffer *_pRpcChannelBuffer,
+    PRPC_MESSAGE _pRpcMessage,
+    DWORD *_pdwStubPhase);
+
+
+HRESULT STDMETHODCALLTYPE IAddressBarParser_GetArgs_Proxy( 
+    IAddressBarParser * This,
+    /* [size_is][out] */ LPWSTR pszArgsOut,
+    /* [in] */ DWORD cchArgsOutSize);
+
+
+void __RPC_STUB IAddressBarParser_GetArgs_Stub(
+    IRpcStubBuffer *This,
+    IRpcChannelBuffer *_pRpcChannelBuffer,
+    PRPC_MESSAGE _pRpcMessage,
+    DWORD *_pdwStubPhase);
+
+
+HRESULT STDMETHODCALLTYPE IAddressBarParser_AddPath_Proxy( 
+    IAddressBarParser * This,
+    /* [in] */ LPCITEMIDLIST pidl);
+
+
+void __RPC_STUB IAddressBarParser_AddPath_Stub(
+    IRpcStubBuffer *This,
+    IRpcChannelBuffer *_pRpcChannelBuffer,
+    PRPC_MESSAGE _pRpcMessage,
+    DWORD *_pdwStubPhase);
+
+
+
+#endif 	/* __IAddressBarParser_INTERFACE_DEFINED__ */
+
+
+/* interface __MIDL_itf_shobjidl_0231 */
 /* [local] */ 
 
 #define IDD_WIZEXTN_FIRST    0x5000
 #define IDD_WIZEXTN_LAST     0x5100
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0234_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0234_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0231_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0231_v0_0_s_ifspec;
 
 #ifndef __IWizardSite_INTERFACE_DEFINED__
 #define __IWizardSite_INTERFACE_DEFINED__
@@ -9277,7 +9532,7 @@ void __RPC_STUB IWebWizardExtension_SetErrorURL_Stub(
 #endif 	/* __IWebWizardExtension_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0237 */
+/* interface __MIDL_itf_shobjidl_0234 */
 /* [local] */ 
 
 #define SID_WebWizardHost IID_IWebWizardExtension
@@ -9287,8 +9542,8 @@ void __RPC_STUB IWebWizardExtension_SetErrorURL_Stub(
 #define SHPWHF_VALIDATEVIAWEBFOLDERS    0x00010000  // enable web folders to validate network places (ANP support)
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0237_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0237_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0234_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0234_v0_0_s_ifspec;
 
 #ifndef __IPublishingWizard_INTERFACE_DEFINED__
 #define __IPublishingWizard_INTERFACE_DEFINED__
@@ -9531,14 +9786,14 @@ void __RPC_STUB IFolderViewHost_Initialize_Stub(
 #endif 	/* __IFolderViewHost_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0239 */
+/* interface __MIDL_itf_shobjidl_0236 */
 /* [local] */ 
 
 #define ACDD_VISIBLE        0x0001
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0239_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0239_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0236_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0236_v0_0_s_ifspec;
 
 #ifndef __IAutoCompleteDropDown_INTERFACE_DEFINED__
 #define __IAutoCompleteDropDown_INTERFACE_DEFINED__
@@ -9652,14 +9907,14 @@ void __RPC_STUB IAutoCompleteDropDown_ResetEnumerator_Stub(
 #endif 	/* __IAutoCompleteDropDown_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0240 */
+/* interface __MIDL_itf_shobjidl_0237 */
 /* [local] */ 
 
 #define PPW_LAUNCHEDBYUSER       0x00000001      // The wizard was launch explicitly by the user, not on demand by the key manager
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0240_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0240_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0237_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0237_v0_0_s_ifspec;
 
 #ifndef __IModalWindow_INTERFACE_DEFINED__
 #define __IModalWindow_INTERFACE_DEFINED__
@@ -9849,75 +10104,57 @@ void __RPC_STUB IPassportWizard_SetOptions_Stub(
 #endif 	/* __IPassportWizard_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0241 */
-/* [local] */ 
+#ifndef __IContextMenuSite_INTERFACE_DEFINED__
+#define __IContextMenuSite_INTERFACE_DEFINED__
 
-#define PROPSTR_EXTENSIONCOMPLETIONSTATE L"ExtensionCompletionState"
-
-enum __MIDL___MIDL_itf_shobjidl_0241_0001
-    {	CDBE_RET_DEFAULT	= 0,
-	CDBE_RET_DONTRUNOTHEREXTS	= 0x1,
-	CDBE_RET_STOPWIZARD	= 0x2
-    } ;
-#define SID_CDWizardHost IID_ICDBurnExt
+/* interface IContextMenuSite */
+/* [unique][object][uuid] */ 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0241_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0241_v0_0_s_ifspec;
-
-#ifndef __ICDBurnExt_INTERFACE_DEFINED__
-#define __ICDBurnExt_INTERFACE_DEFINED__
-
-/* interface ICDBurnExt */
-/* [object][helpstring][uuid] */ 
-
-
-enum __MIDL_ICDBurnExt_0002
-    {	CDBE_TYPE_MUSIC	= 0x1,
-	CDBE_TYPE_DATA	= 0x2,
-	CDBE_TYPE_ALL	= 0xffffffff
-    } ;
-
-EXTERN_C const IID IID_ICDBurnExt;
+EXTERN_C const IID IID_IContextMenuSite;
 
 #if defined(__cplusplus) && !defined(CINTERFACE)
     
-    MIDL_INTERFACE("2271dcca-74fc-4414-8fb7-c56b05ace2d7")
-    ICDBurnExt : public IUnknown
+    MIDL_INTERFACE("0811AEBE-0B87-4C54-9E72-548CF649016B")
+    IContextMenuSite : public IUnknown
     {
     public:
-        virtual HRESULT STDMETHODCALLTYPE GetSupportedActionTypes( 
-            /* [out] */ DWORD *pdwActions) = 0;
+        virtual HRESULT STDMETHODCALLTYPE DoContextMenuPopup( 
+            /* [in] */ IUnknown *punkContextMenu,
+            /* [in] */ UINT fFlags,
+            /* [in] */ POINT pt) = 0;
         
     };
     
 #else 	/* C style interface */
 
-    typedef struct ICDBurnExtVtbl
+    typedef struct IContextMenuSiteVtbl
     {
         BEGIN_INTERFACE
         
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICDBurnExt * This,
+            IContextMenuSite * This,
             /* [in] */ REFIID riid,
             /* [iid_is][out] */ void **ppvObject);
         
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICDBurnExt * This);
+            IContextMenuSite * This);
         
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICDBurnExt * This);
+            IContextMenuSite * This);
         
-        HRESULT ( STDMETHODCALLTYPE *GetSupportedActionTypes )( 
-            ICDBurnExt * This,
-            /* [out] */ DWORD *pdwActions);
+        HRESULT ( STDMETHODCALLTYPE *DoContextMenuPopup )( 
+            IContextMenuSite * This,
+            /* [in] */ IUnknown *punkContextMenu,
+            /* [in] */ UINT fFlags,
+            /* [in] */ POINT pt);
         
         END_INTERFACE
-    } ICDBurnExtVtbl;
+    } IContextMenuSiteVtbl;
 
-    interface ICDBurnExt
+    interface IContextMenuSite
     {
-        CONST_VTBL struct ICDBurnExtVtbl *lpVtbl;
+        CONST_VTBL struct IContextMenuSiteVtbl *lpVtbl;
     };
 
     
@@ -9925,18 +10162,18 @@ EXTERN_C const IID IID_ICDBurnExt;
 #ifdef COBJMACROS
 
 
-#define ICDBurnExt_QueryInterface(This,riid,ppvObject)	\
+#define IContextMenuSite_QueryInterface(This,riid,ppvObject)	\
     (This)->lpVtbl -> QueryInterface(This,riid,ppvObject)
 
-#define ICDBurnExt_AddRef(This)	\
+#define IContextMenuSite_AddRef(This)	\
     (This)->lpVtbl -> AddRef(This)
 
-#define ICDBurnExt_Release(This)	\
+#define IContextMenuSite_Release(This)	\
     (This)->lpVtbl -> Release(This)
 
 
-#define ICDBurnExt_GetSupportedActionTypes(This,pdwActions)	\
-    (This)->lpVtbl -> GetSupportedActionTypes(This,pdwActions)
+#define IContextMenuSite_DoContextMenuPopup(This,punkContextMenu,fFlags,pt)	\
+    (This)->lpVtbl -> DoContextMenuPopup(This,punkContextMenu,fFlags,pt)
 
 #endif /* COBJMACROS */
 
@@ -9945,12 +10182,14 @@ EXTERN_C const IID IID_ICDBurnExt;
 
 
 
-HRESULT STDMETHODCALLTYPE ICDBurnExt_GetSupportedActionTypes_Proxy( 
-    ICDBurnExt * This,
-    /* [out] */ DWORD *pdwActions);
+HRESULT STDMETHODCALLTYPE IContextMenuSite_DoContextMenuPopup_Proxy( 
+    IContextMenuSite * This,
+    /* [in] */ IUnknown *punkContextMenu,
+    /* [in] */ UINT fFlags,
+    /* [in] */ POINT pt);
 
 
-void __RPC_STUB ICDBurnExt_GetSupportedActionTypes_Stub(
+void __RPC_STUB IContextMenuSite_DoContextMenuPopup_Stub(
     IRpcStubBuffer *This,
     IRpcChannelBuffer *_pRpcChannelBuffer,
     PRPC_MESSAGE _pRpcMessage,
@@ -9958,19 +10197,20 @@ void __RPC_STUB ICDBurnExt_GetSupportedActionTypes_Stub(
 
 
 
-#endif 	/* __ICDBurnExt_INTERFACE_DEFINED__ */
+#endif 	/* __IContextMenuSite_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0242 */
+/* interface __MIDL_itf_shobjidl_0239 */
 /* [local] */ 
 
+#define SID_SContextMenuSite IID_IContextMenuSite
 typedef void ( *PFDVENUMREADYBALLBACK )( 
     LPVOID pvData);
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0242_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0242_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0239_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0239_v0_0_s_ifspec;
 
 #ifndef __IDVGetEnum_INTERFACE_DEFINED__
 #define __IDVGetEnum_INTERFACE_DEFINED__
@@ -10607,7 +10847,7 @@ void __RPC_STUB IFolderBandPriv_SetNoText_Stub(
 #endif 	/* __IFolderBandPriv_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0247 */
+/* interface __MIDL_itf_shobjidl_0244 */
 /* [local] */ 
 
 #if _WIN32_IE >= 0x0400
@@ -10621,7 +10861,7 @@ typedef struct tagBANDSITEINFO
 
 #include <poppack.h>
 
-enum __MIDL___MIDL_itf_shobjidl_0247_0001
+enum __MIDL___MIDL_itf_shobjidl_0244_0001
     {	BSID_BANDADDED	= 0,
 	BSID_BANDREMOVED	= BSID_BANDADDED + 1
     } ;
@@ -10644,8 +10884,8 @@ enum __MIDL___MIDL_itf_shobjidl_0247_0001
 #define CGID_BandSite IID_IBandSite
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0247_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0247_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0244_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0244_v0_0_s_ifspec;
 
 #ifndef __IBandSite_INTERFACE_DEFINED__
 #define __IBandSite_INTERFACE_DEFINED__
@@ -10918,14 +11158,14 @@ void __RPC_STUB IBandSite_GetBandSiteInfo_Stub(
 #endif 	/* __IBandSite_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0248 */
+/* interface __MIDL_itf_shobjidl_0245 */
 /* [local] */ 
 
 #endif // _WIN32_IE >= 0x0400
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0248_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0248_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0245_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0245_v0_0_s_ifspec;
 
 #ifndef __INamespaceWalkCB_INTERFACE_DEFINED__
 #define __INamespaceWalkCB_INTERFACE_DEFINED__
@@ -11343,11 +11583,11 @@ void __RPC_STUB IRegTreeItem_SetCheckState_Stub(
 #endif 	/* __IRegTreeItem_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_shobjidl_0251 */
+/* interface __MIDL_itf_shobjidl_0248 */
 /* [local] */ 
 
 
-enum __MIDL___MIDL_itf_shobjidl_0251_0001
+enum __MIDL___MIDL_itf_shobjidl_0248_0001
     {	MPOS_EXECUTE	= 0,
 	MPOS_FULLCANCEL	= MPOS_EXECUTE + 1,
 	MPOS_CANCELLEVEL	= MPOS_FULLCANCEL + 1,
@@ -11356,7 +11596,7 @@ enum __MIDL___MIDL_itf_shobjidl_0251_0001
 	MPOS_CHILDTRACKING	= MPOS_SELECTRIGHT + 1
     } ;
 
-enum __MIDL___MIDL_itf_shobjidl_0251_0002
+enum __MIDL___MIDL_itf_shobjidl_0248_0002
     {	MPPF_SETFOCUS	= 0x1,
 	MPPF_INITIALSELECT	= 0x2,
 	MPPF_NOANIMATE	= 0x4,
@@ -11372,8 +11612,8 @@ enum __MIDL___MIDL_itf_shobjidl_0251_0002
     } ;
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0251_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0251_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0248_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0248_v0_0_s_ifspec;
 
 #ifndef __IMenuPopup_INTERFACE_DEFINED__
 #define __IMenuPopup_INTERFACE_DEFINED__
@@ -11966,169 +12206,75 @@ void __RPC_STUB IDefViewSafety_IsSafePage_Stub(
 #endif 	/* __IDefViewSafety_INTERFACE_DEFINED__ */
 
 
-#ifndef __IContextMenuSite_INTERFACE_DEFINED__
-#define __IContextMenuSite_INTERFACE_DEFINED__
-
-/* interface IContextMenuSite */
-/* [unique][object][uuid] */ 
-
-
-EXTERN_C const IID IID_IContextMenuSite;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("0811AEBE-0B87-4C54-9E72-548CF649016B")
-    IContextMenuSite : public IUnknown
-    {
-    public:
-        virtual HRESULT STDMETHODCALLTYPE DoContextMenuPopup( 
-            /* [in] */ IUnknown *punkContextMenu,
-            /* [in] */ UINT fFlags,
-            /* [in] */ POINT pt) = 0;
-        
-    };
-    
-#else 	/* C style interface */
-
-    typedef struct IContextMenuSiteVtbl
-    {
-        BEGIN_INTERFACE
-        
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IContextMenuSite * This,
-            /* [in] */ REFIID riid,
-            /* [iid_is][out] */ void **ppvObject);
-        
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IContextMenuSite * This);
-        
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            IContextMenuSite * This);
-        
-        HRESULT ( STDMETHODCALLTYPE *DoContextMenuPopup )( 
-            IContextMenuSite * This,
-            /* [in] */ IUnknown *punkContextMenu,
-            /* [in] */ UINT fFlags,
-            /* [in] */ POINT pt);
-        
-        END_INTERFACE
-    } IContextMenuSiteVtbl;
-
-    interface IContextMenuSite
-    {
-        CONST_VTBL struct IContextMenuSiteVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define IContextMenuSite_QueryInterface(This,riid,ppvObject)	\
-    (This)->lpVtbl -> QueryInterface(This,riid,ppvObject)
-
-#define IContextMenuSite_AddRef(This)	\
-    (This)->lpVtbl -> AddRef(This)
-
-#define IContextMenuSite_Release(This)	\
-    (This)->lpVtbl -> Release(This)
-
-
-#define IContextMenuSite_DoContextMenuPopup(This,punkContextMenu,fFlags,pt)	\
-    (This)->lpVtbl -> DoContextMenuPopup(This,punkContextMenu,fFlags,pt)
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-HRESULT STDMETHODCALLTYPE IContextMenuSite_DoContextMenuPopup_Proxy( 
-    IContextMenuSite * This,
-    /* [in] */ IUnknown *punkContextMenu,
-    /* [in] */ UINT fFlags,
-    /* [in] */ POINT pt);
-
-
-void __RPC_STUB IContextMenuSite_DoContextMenuPopup_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-
-#endif 	/* __IContextMenuSite_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_shobjidl_0257 */
+/* interface __MIDL_itf_shobjidl_0253 */
 /* [local] */ 
 
-#include <pshpack1.h>
-typedef struct tagDELEGATEITEMID
-    {
-    WORD cbSize;
-    WORD wOuter;
-    WORD cbInner;
-    BYTE rgb[ 1 ];
-    } 	DELEGATEITEMID;
+#define PROPSTR_EXTENSIONCOMPLETIONSTATE L"ExtensionCompletionState"
 
-#include <poppack.h>
-typedef const UNALIGNED DELEGATEITEMID *PCDELEGATEITEMID;
-typedef UNALIGNED DELEGATEITEMID *PDELEGATEITEMID;
+enum __MIDL___MIDL_itf_shobjidl_0253_0001
+    {	CDBE_RET_DEFAULT	= 0,
+	CDBE_RET_DONTRUNOTHEREXTS	= 0x1,
+	CDBE_RET_STOPWIZARD	= 0x2
+    } ;
+#define SID_CDWizardHost IID_ICDBurnExt
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0257_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0257_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0253_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0253_v0_0_s_ifspec;
 
-#ifndef __IDelegateFolder_INTERFACE_DEFINED__
-#define __IDelegateFolder_INTERFACE_DEFINED__
+#ifndef __ICDBurnExt_INTERFACE_DEFINED__
+#define __ICDBurnExt_INTERFACE_DEFINED__
 
-/* interface IDelegateFolder */
-/* [unique][object][uuid][helpstring] */ 
+/* interface ICDBurnExt */
+/* [object][helpstring][uuid] */ 
 
 
-EXTERN_C const IID IID_IDelegateFolder;
+enum __MIDL_ICDBurnExt_0002
+    {	CDBE_TYPE_MUSIC	= 0x1,
+	CDBE_TYPE_DATA	= 0x2,
+	CDBE_TYPE_ALL	= 0xffffffff
+    } ;
+
+EXTERN_C const IID IID_ICDBurnExt;
 
 #if defined(__cplusplus) && !defined(CINTERFACE)
     
-    MIDL_INTERFACE("ADD8BA80-002B-11D0-8F0F-00C04FD7D062")
-    IDelegateFolder : public IUnknown
+    MIDL_INTERFACE("2271dcca-74fc-4414-8fb7-c56b05ace2d7")
+    ICDBurnExt : public IUnknown
     {
     public:
-        virtual HRESULT STDMETHODCALLTYPE SetItemAlloc( 
-            /* [in] */ IMalloc *pmalloc) = 0;
+        virtual HRESULT STDMETHODCALLTYPE GetSupportedActionTypes( 
+            /* [out] */ DWORD *pdwActions) = 0;
         
     };
     
 #else 	/* C style interface */
 
-    typedef struct IDelegateFolderVtbl
+    typedef struct ICDBurnExtVtbl
     {
         BEGIN_INTERFACE
         
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDelegateFolder * This,
+            ICDBurnExt * This,
             /* [in] */ REFIID riid,
             /* [iid_is][out] */ void **ppvObject);
         
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDelegateFolder * This);
+            ICDBurnExt * This);
         
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDelegateFolder * This);
+            ICDBurnExt * This);
         
-        HRESULT ( STDMETHODCALLTYPE *SetItemAlloc )( 
-            IDelegateFolder * This,
-            /* [in] */ IMalloc *pmalloc);
+        HRESULT ( STDMETHODCALLTYPE *GetSupportedActionTypes )( 
+            ICDBurnExt * This,
+            /* [out] */ DWORD *pdwActions);
         
         END_INTERFACE
-    } IDelegateFolderVtbl;
+    } ICDBurnExtVtbl;
 
-    interface IDelegateFolder
+    interface ICDBurnExt
     {
-        CONST_VTBL struct IDelegateFolderVtbl *lpVtbl;
+        CONST_VTBL struct ICDBurnExtVtbl *lpVtbl;
     };
 
     
@@ -12136,18 +12282,18 @@ EXTERN_C const IID IID_IDelegateFolder;
 #ifdef COBJMACROS
 
 
-#define IDelegateFolder_QueryInterface(This,riid,ppvObject)	\
+#define ICDBurnExt_QueryInterface(This,riid,ppvObject)	\
     (This)->lpVtbl -> QueryInterface(This,riid,ppvObject)
 
-#define IDelegateFolder_AddRef(This)	\
+#define ICDBurnExt_AddRef(This)	\
     (This)->lpVtbl -> AddRef(This)
 
-#define IDelegateFolder_Release(This)	\
+#define ICDBurnExt_Release(This)	\
     (This)->lpVtbl -> Release(This)
 
 
-#define IDelegateFolder_SetItemAlloc(This,pmalloc)	\
-    (This)->lpVtbl -> SetItemAlloc(This,pmalloc)
+#define ICDBurnExt_GetSupportedActionTypes(This,pdwActions)	\
+    (This)->lpVtbl -> GetSupportedActionTypes(This,pdwActions)
 
 #endif /* COBJMACROS */
 
@@ -12156,12 +12302,12 @@ EXTERN_C const IID IID_IDelegateFolder;
 
 
 
-HRESULT STDMETHODCALLTYPE IDelegateFolder_SetItemAlloc_Proxy( 
-    IDelegateFolder * This,
-    /* [in] */ IMalloc *pmalloc);
+HRESULT STDMETHODCALLTYPE ICDBurnExt_GetSupportedActionTypes_Proxy( 
+    ICDBurnExt * This,
+    /* [out] */ DWORD *pdwActions);
 
 
-void __RPC_STUB IDelegateFolder_SetItemAlloc_Stub(
+void __RPC_STUB ICDBurnExt_GetSupportedActionTypes_Stub(
     IRpcStubBuffer *This,
     IRpcChannelBuffer *_pRpcChannelBuffer,
     PRPC_MESSAGE _pRpcMessage,
@@ -12169,683 +12315,7 @@ void __RPC_STUB IDelegateFolder_SetItemAlloc_Stub(
 
 
 
-#endif 	/* __IDelegateFolder_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_shobjidl_0258 */
-/* [local] */ 
-
-// INTERFACE: IBrowserFrameOptions
-//
-// This interface was implemented so a browser or host can ask a ShellView/ShelNameSpace what
-// kind of 'Behavior' is appropriate for that view.
-//
-//    IBrowserFrameOptions::GetBrowserOptions()
-//       dwMask is the logical OR of bits to look for.  pdwOptions is not optional and
-//       it's return value will always equal or will be a subset of dwMask.
-//       If the function succeeds, the return value must be S_OK and pdwOptions needs to be filled in.
-//       If the function fails, pdwOptions needs to be filled in with BFO_NONE.
-//
-
-
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0258_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0258_v0_0_s_ifspec;
-
-#ifndef __IBrowserFrameOptions_INTERFACE_DEFINED__
-#define __IBrowserFrameOptions_INTERFACE_DEFINED__
-
-/* interface IBrowserFrameOptions */
-/* [local][object][uuid] */ 
-
-typedef /* [unique] */ IBrowserFrameOptions *LPBROWSERFRAMEOPTIONS;
-
-
-enum __MIDL_IBrowserFrameOptions_0001
-    {	BFO_NONE	= 0,
-	BFO_BROWSER_PERSIST_SETTINGS	= 0x1,
-	BFO_RENAME_FOLDER_OPTIONS_TOINTERNET	= 0x2,
-	BFO_BOTH_OPTIONS	= 0x4,
-	BIF_PREFER_INTERNET_SHORTCUT	= 0x8,
-	BFO_BROWSE_NO_IN_NEW_PROCESS	= 0x10,
-	BFO_ENABLE_HYPERLINK_TRACKING	= 0x20,
-	BFO_USE_IE_OFFLINE_SUPPORT	= 0x40,
-	BFO_SUBSTITUE_INTERNET_START_PAGE	= 0x80,
-	BFO_USE_IE_LOGOBANDING	= 0x100,
-	BFO_ADD_IE_TOCAPTIONBAR	= 0x200,
-	BFO_USE_DIALUP_REF	= 0x400,
-	BFO_USE_IE_TOOLBAR	= 0x800,
-	BFO_NO_PARENT_FOLDER_SUPPORT	= 0x1000,
-	BFO_NO_REOPEN_NEXT_RESTART	= 0x2000,
-	BFO_GO_HOME_PAGE	= 0x4000,
-	BFO_PREFER_IEPROCESS	= 0x8000,
-	BFO_SHOW_NAVIGATION_CANCELLED	= 0x10000,
-	BFO_QUERY_ALL	= 0xffffffff
-    } ;
-typedef DWORD BROWSERFRAMEOPTIONS;
-
-
-EXTERN_C const IID IID_IBrowserFrameOptions;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("10DF43C8-1DBE-11d3-8B34-006097DF5BD4")
-    IBrowserFrameOptions : public IUnknown
-    {
-    public:
-        virtual HRESULT STDMETHODCALLTYPE GetFrameOptions( 
-            /* [in] */ BROWSERFRAMEOPTIONS dwMask,
-            /* [out] */ BROWSERFRAMEOPTIONS *pdwOptions) = 0;
-        
-    };
-    
-#else 	/* C style interface */
-
-    typedef struct IBrowserFrameOptionsVtbl
-    {
-        BEGIN_INTERFACE
-        
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IBrowserFrameOptions * This,
-            /* [in] */ REFIID riid,
-            /* [iid_is][out] */ void **ppvObject);
-        
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IBrowserFrameOptions * This);
-        
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            IBrowserFrameOptions * This);
-        
-        HRESULT ( STDMETHODCALLTYPE *GetFrameOptions )( 
-            IBrowserFrameOptions * This,
-            /* [in] */ BROWSERFRAMEOPTIONS dwMask,
-            /* [out] */ BROWSERFRAMEOPTIONS *pdwOptions);
-        
-        END_INTERFACE
-    } IBrowserFrameOptionsVtbl;
-
-    interface IBrowserFrameOptions
-    {
-        CONST_VTBL struct IBrowserFrameOptionsVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define IBrowserFrameOptions_QueryInterface(This,riid,ppvObject)	\
-    (This)->lpVtbl -> QueryInterface(This,riid,ppvObject)
-
-#define IBrowserFrameOptions_AddRef(This)	\
-    (This)->lpVtbl -> AddRef(This)
-
-#define IBrowserFrameOptions_Release(This)	\
-    (This)->lpVtbl -> Release(This)
-
-
-#define IBrowserFrameOptions_GetFrameOptions(This,dwMask,pdwOptions)	\
-    (This)->lpVtbl -> GetFrameOptions(This,dwMask,pdwOptions)
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-HRESULT STDMETHODCALLTYPE IBrowserFrameOptions_GetFrameOptions_Proxy( 
-    IBrowserFrameOptions * This,
-    /* [in] */ BROWSERFRAMEOPTIONS dwMask,
-    /* [out] */ BROWSERFRAMEOPTIONS *pdwOptions);
-
-
-void __RPC_STUB IBrowserFrameOptions_GetFrameOptions_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-
-#endif 	/* __IBrowserFrameOptions_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_shobjidl_0259 */
-/* [local] */ 
-
-#include <pshpack8.h>
-typedef struct tagSMDATA
-    {
-    DWORD dwMask;
-    DWORD dwFlags;
-    HMENU hmenu;
-    HWND hwnd;
-    UINT uId;
-    UINT uIdParent;
-    UINT uIdAncestor;
-    IUnknown *punk;
-    LPITEMIDLIST pidlFolder;
-    LPITEMIDLIST pidlItem;
-    IShellFolder *psf;
-    void *pvUserData;
-    } 	SMDATA;
-
-typedef struct tagSMDATA *LPSMDATA;
-
-// Mask
-#define SMDM_SHELLFOLDER               0x00000001  // This is for an item in the band
-#define SMDM_HMENU                     0x00000002  // This is for the Band itself
-#define SMDM_TOOLBAR                   0x00000004  // Plain toolbar, not associated with a shell folder or hmenu
-// Flags (bitmask)
-typedef struct tagSMINFO
-    {
-    DWORD dwMask;
-    DWORD dwType;
-    DWORD dwFlags;
-    int iIcon;
-    } 	SMINFO;
-
-typedef struct tagSMINFO *PSMINFO;
-
-typedef struct tagSHCSCHANGENOTIFYSTRUCT
-    {
-    LONG lEvent;
-    LPCITEMIDLIST pidl1;
-    LPCITEMIDLIST pidl2;
-    } 	SMCSHCHANGENOTIFYSTRUCT;
-
-typedef struct tagSHCSCHANGENOTIFYSTRUCT *PSMCSHCHANGENOTIFYSTRUCT;
-
-#include <poppack.h>
-
-enum __MIDL___MIDL_itf_shobjidl_0259_0001
-    {	SMIM_TYPE	= 0x1,
-	SMIM_FLAGS	= 0x2,
-	SMIM_ICON	= 0x4
-    } ;
-
-enum __MIDL___MIDL_itf_shobjidl_0259_0002
-    {	SMIT_SEPARATOR	= 0x1,
-	SMIT_STRING	= 0x2
-    } ;
-
-enum __MIDL___MIDL_itf_shobjidl_0259_0003
-    {	SMIF_ICON	= 0x1,
-	SMIF_ACCELERATOR	= 0x2,
-	SMIF_DROPTARGET	= 0x4,
-	SMIF_SUBMENU	= 0x8,
-	SMIF_CHECKED	= 0x20,
-	SMIF_DROPCASCADE	= 0x40,
-	SMIF_HIDDEN	= 0x80,
-	SMIF_DISABLED	= 0x100,
-	SMIF_TRACKPOPUP	= 0x200,
-	SMIF_DEMOTED	= 0x400,
-	SMIF_ALTSTATE	= 0x800,
-	SMIF_DRAGNDROP	= 0x1000,
-	SMIF_NEW	= 0x2000
-    } ;
-#define SMC_INITMENU            0x00000001  // The callback is called to init a menuband
-#define SMC_CREATE              0x00000002
-#define SMC_EXITMENU            0x00000003  // The callback is called when menu is collapsing
-#define SMC_GETINFO             0x00000005  // The callback is called to return DWORD values
-#define SMC_GETSFINFO           0x00000006  // The callback is called to return DWORD values
-#define SMC_GETOBJECT           0x00000007  // The callback is called to get some object
-#define SMC_GETSFOBJECT         0x00000008  // The callback is called to get some object
-#define SMC_SFEXEC              0x00000009  // The callback is called to execute an shell folder item
-#define SMC_SFSELECTITEM        0x0000000A  // The callback is called when an item is selected
-#define SMC_REFRESH             0x00000010  // Menus have completely refreshed. Reset your state.
-#define SMC_DEMOTE              0x00000011  // Demote an item
-#define SMC_PROMOTE             0x00000012  // Promote an item, wParam = SMINV_* flag
-#define SMC_DEFAULTICON         0x00000016  // Returns Default icon location in wParam, index in lParam
-#define SMC_NEWITEM             0x00000017  // Notifies item is not in the order stream.
-#define SMC_CHEVRONEXPAND       0x00000019  // Notifies of a expansion via the chevron
-#define SMC_DISPLAYCHEVRONTIP   0x0000002A  // S_OK display, S_FALSE not.
-#define SMC_SETSFOBJECT         0x0000002D  // Called to save the passed object
-#define SMC_SHCHANGENOTIFY      0x0000002E  // Called when a Change notify is received. lParam points to SMCSHCHANGENOTIFYSTRUCT
-#define SMC_CHEVRONGETTIP       0x0000002F  // Called to get the chevron tip text. wParam = Tip title, Lparam = TipText Both MAX_PATH
-#define SMC_SFDDRESTRICTED      0x00000030  // Called requesting if it's ok to drop. wParam = IDropTarget.
-
-
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0259_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0259_v0_0_s_ifspec;
-
-#ifndef __IShellMenuCallback_INTERFACE_DEFINED__
-#define __IShellMenuCallback_INTERFACE_DEFINED__
-
-/* interface IShellMenuCallback */
-/* [local][unique][object][uuid] */ 
-
-
-EXTERN_C const IID IID_IShellMenuCallback;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("4CA300A1-9B8D-11d1-8B22-00C04FD918D0")
-    IShellMenuCallback : public IUnknown
-    {
-    public:
-        virtual HRESULT STDMETHODCALLTYPE CallbackSM( 
-            /* [out][in] */ LPSMDATA psmd,
-            UINT uMsg,
-            WPARAM wParam,
-            LPARAM lParam) = 0;
-        
-    };
-    
-#else 	/* C style interface */
-
-    typedef struct IShellMenuCallbackVtbl
-    {
-        BEGIN_INTERFACE
-        
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IShellMenuCallback * This,
-            /* [in] */ REFIID riid,
-            /* [iid_is][out] */ void **ppvObject);
-        
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IShellMenuCallback * This);
-        
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            IShellMenuCallback * This);
-        
-        HRESULT ( STDMETHODCALLTYPE *CallbackSM )( 
-            IShellMenuCallback * This,
-            /* [out][in] */ LPSMDATA psmd,
-            UINT uMsg,
-            WPARAM wParam,
-            LPARAM lParam);
-        
-        END_INTERFACE
-    } IShellMenuCallbackVtbl;
-
-    interface IShellMenuCallback
-    {
-        CONST_VTBL struct IShellMenuCallbackVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define IShellMenuCallback_QueryInterface(This,riid,ppvObject)	\
-    (This)->lpVtbl -> QueryInterface(This,riid,ppvObject)
-
-#define IShellMenuCallback_AddRef(This)	\
-    (This)->lpVtbl -> AddRef(This)
-
-#define IShellMenuCallback_Release(This)	\
-    (This)->lpVtbl -> Release(This)
-
-
-#define IShellMenuCallback_CallbackSM(This,psmd,uMsg,wParam,lParam)	\
-    (This)->lpVtbl -> CallbackSM(This,psmd,uMsg,wParam,lParam)
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-HRESULT STDMETHODCALLTYPE IShellMenuCallback_CallbackSM_Proxy( 
-    IShellMenuCallback * This,
-    /* [out][in] */ LPSMDATA psmd,
-    UINT uMsg,
-    WPARAM wParam,
-    LPARAM lParam);
-
-
-void __RPC_STUB IShellMenuCallback_CallbackSM_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-
-#endif 	/* __IShellMenuCallback_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_shobjidl_0260 */
-/* [local] */ 
-
-#define SMINIT_DEFAULT              0x00000000  // No Options
-#define SMINIT_RESTRICT_DRAGDROP    0x00000002  // Don't allow Drag and Drop
-#define SMINIT_TOPLEVEL             0x00000004  // This is the top band.
-#define SMINIT_CACHED               0x00000010
-#define SMINIT_VERTICAL             0x10000000  // This is a vertical menu
-#define SMINIT_HORIZONTAL           0x20000000  // This is a horizontal menu    (does not inherit)
-#define ANCESTORDEFAULT      (UINT)-1
-#define SMSET_TOP                   0x10000000    // Bias this namespace to the top of the menu
-#define SMSET_BOTTOM                0x20000000    // Bias this namespace to the bottom of the menu
-#define SMSET_DONTOWN               0x00000001    // The Menuband doesn't own the non-ref counted object
-#define SMINV_REFRESH        0x00000001
-#define SMINV_ID             0x00000008
-
-
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0260_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0260_v0_0_s_ifspec;
-
-#ifndef __IShellMenu_INTERFACE_DEFINED__
-#define __IShellMenu_INTERFACE_DEFINED__
-
-/* interface IShellMenu */
-/* [local][unique][object][uuid] */ 
-
-
-EXTERN_C const IID IID_IShellMenu;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("EE1F7637-E138-11d1-8379-00C04FD918D0")
-    IShellMenu : public IUnknown
-    {
-    public:
-        virtual HRESULT STDMETHODCALLTYPE Initialize( 
-            /* [in] */ IShellMenuCallback *psmc,
-            UINT uId,
-            UINT uIdAncestor,
-            DWORD dwFlags) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE GetMenuInfo( 
-            /* [out] */ IShellMenuCallback **ppsmc,
-            /* [out] */ UINT *puId,
-            /* [out] */ UINT *puIdAncestor,
-            /* [out] */ DWORD *pdwFlags) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE SetShellFolder( 
-            IShellFolder *psf,
-            /* [in] */ LPCITEMIDLIST pidlFolder,
-            HKEY hKey,
-            DWORD dwFlags) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE GetShellFolder( 
-            /* [out] */ DWORD *pdwFlags,
-            /* [out] */ LPITEMIDLIST *ppidl,
-            /* [in] */ REFIID riid,
-            /* [iid_is][out] */ void **ppv) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE SetMenu( 
-            /* [in] */ HMENU hmenu,
-            /* [in] */ HWND hwnd,
-            DWORD dwFlags) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE GetMenu( 
-            /* [out] */ HMENU *phmenu,
-            /* [out] */ HWND *phwnd,
-            /* [out] */ DWORD *pdwFlags) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE InvalidateItem( 
-            /* [in] */ LPSMDATA psmd,
-            DWORD dwFlags) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE GetState( 
-            /* [out] */ LPSMDATA psmd) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE SetMenuToolbar( 
-            /* [in] */ IUnknown *punk,
-            DWORD dwFlags) = 0;
-        
-    };
-    
-#else 	/* C style interface */
-
-    typedef struct IShellMenuVtbl
-    {
-        BEGIN_INTERFACE
-        
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IShellMenu * This,
-            /* [in] */ REFIID riid,
-            /* [iid_is][out] */ void **ppvObject);
-        
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IShellMenu * This);
-        
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            IShellMenu * This);
-        
-        HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IShellMenu * This,
-            /* [in] */ IShellMenuCallback *psmc,
-            UINT uId,
-            UINT uIdAncestor,
-            DWORD dwFlags);
-        
-        HRESULT ( STDMETHODCALLTYPE *GetMenuInfo )( 
-            IShellMenu * This,
-            /* [out] */ IShellMenuCallback **ppsmc,
-            /* [out] */ UINT *puId,
-            /* [out] */ UINT *puIdAncestor,
-            /* [out] */ DWORD *pdwFlags);
-        
-        HRESULT ( STDMETHODCALLTYPE *SetShellFolder )( 
-            IShellMenu * This,
-            IShellFolder *psf,
-            /* [in] */ LPCITEMIDLIST pidlFolder,
-            HKEY hKey,
-            DWORD dwFlags);
-        
-        HRESULT ( STDMETHODCALLTYPE *GetShellFolder )( 
-            IShellMenu * This,
-            /* [out] */ DWORD *pdwFlags,
-            /* [out] */ LPITEMIDLIST *ppidl,
-            /* [in] */ REFIID riid,
-            /* [iid_is][out] */ void **ppv);
-        
-        HRESULT ( STDMETHODCALLTYPE *SetMenu )( 
-            IShellMenu * This,
-            /* [in] */ HMENU hmenu,
-            /* [in] */ HWND hwnd,
-            DWORD dwFlags);
-        
-        HRESULT ( STDMETHODCALLTYPE *GetMenu )( 
-            IShellMenu * This,
-            /* [out] */ HMENU *phmenu,
-            /* [out] */ HWND *phwnd,
-            /* [out] */ DWORD *pdwFlags);
-        
-        HRESULT ( STDMETHODCALLTYPE *InvalidateItem )( 
-            IShellMenu * This,
-            /* [in] */ LPSMDATA psmd,
-            DWORD dwFlags);
-        
-        HRESULT ( STDMETHODCALLTYPE *GetState )( 
-            IShellMenu * This,
-            /* [out] */ LPSMDATA psmd);
-        
-        HRESULT ( STDMETHODCALLTYPE *SetMenuToolbar )( 
-            IShellMenu * This,
-            /* [in] */ IUnknown *punk,
-            DWORD dwFlags);
-        
-        END_INTERFACE
-    } IShellMenuVtbl;
-
-    interface IShellMenu
-    {
-        CONST_VTBL struct IShellMenuVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define IShellMenu_QueryInterface(This,riid,ppvObject)	\
-    (This)->lpVtbl -> QueryInterface(This,riid,ppvObject)
-
-#define IShellMenu_AddRef(This)	\
-    (This)->lpVtbl -> AddRef(This)
-
-#define IShellMenu_Release(This)	\
-    (This)->lpVtbl -> Release(This)
-
-
-#define IShellMenu_Initialize(This,psmc,uId,uIdAncestor,dwFlags)	\
-    (This)->lpVtbl -> Initialize(This,psmc,uId,uIdAncestor,dwFlags)
-
-#define IShellMenu_GetMenuInfo(This,ppsmc,puId,puIdAncestor,pdwFlags)	\
-    (This)->lpVtbl -> GetMenuInfo(This,ppsmc,puId,puIdAncestor,pdwFlags)
-
-#define IShellMenu_SetShellFolder(This,psf,pidlFolder,hKey,dwFlags)	\
-    (This)->lpVtbl -> SetShellFolder(This,psf,pidlFolder,hKey,dwFlags)
-
-#define IShellMenu_GetShellFolder(This,pdwFlags,ppidl,riid,ppv)	\
-    (This)->lpVtbl -> GetShellFolder(This,pdwFlags,ppidl,riid,ppv)
-
-#define IShellMenu_SetMenu(This,hmenu,hwnd,dwFlags)	\
-    (This)->lpVtbl -> SetMenu(This,hmenu,hwnd,dwFlags)
-
-#define IShellMenu_GetMenu(This,phmenu,phwnd,pdwFlags)	\
-    (This)->lpVtbl -> GetMenu(This,phmenu,phwnd,pdwFlags)
-
-#define IShellMenu_InvalidateItem(This,psmd,dwFlags)	\
-    (This)->lpVtbl -> InvalidateItem(This,psmd,dwFlags)
-
-#define IShellMenu_GetState(This,psmd)	\
-    (This)->lpVtbl -> GetState(This,psmd)
-
-#define IShellMenu_SetMenuToolbar(This,punk,dwFlags)	\
-    (This)->lpVtbl -> SetMenuToolbar(This,punk,dwFlags)
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-HRESULT STDMETHODCALLTYPE IShellMenu_Initialize_Proxy( 
-    IShellMenu * This,
-    /* [in] */ IShellMenuCallback *psmc,
-    UINT uId,
-    UINT uIdAncestor,
-    DWORD dwFlags);
-
-
-void __RPC_STUB IShellMenu_Initialize_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-HRESULT STDMETHODCALLTYPE IShellMenu_GetMenuInfo_Proxy( 
-    IShellMenu * This,
-    /* [out] */ IShellMenuCallback **ppsmc,
-    /* [out] */ UINT *puId,
-    /* [out] */ UINT *puIdAncestor,
-    /* [out] */ DWORD *pdwFlags);
-
-
-void __RPC_STUB IShellMenu_GetMenuInfo_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-HRESULT STDMETHODCALLTYPE IShellMenu_SetShellFolder_Proxy( 
-    IShellMenu * This,
-    IShellFolder *psf,
-    /* [in] */ LPCITEMIDLIST pidlFolder,
-    HKEY hKey,
-    DWORD dwFlags);
-
-
-void __RPC_STUB IShellMenu_SetShellFolder_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-HRESULT STDMETHODCALLTYPE IShellMenu_GetShellFolder_Proxy( 
-    IShellMenu * This,
-    /* [out] */ DWORD *pdwFlags,
-    /* [out] */ LPITEMIDLIST *ppidl,
-    /* [in] */ REFIID riid,
-    /* [iid_is][out] */ void **ppv);
-
-
-void __RPC_STUB IShellMenu_GetShellFolder_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-HRESULT STDMETHODCALLTYPE IShellMenu_SetMenu_Proxy( 
-    IShellMenu * This,
-    /* [in] */ HMENU hmenu,
-    /* [in] */ HWND hwnd,
-    DWORD dwFlags);
-
-
-void __RPC_STUB IShellMenu_SetMenu_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-HRESULT STDMETHODCALLTYPE IShellMenu_GetMenu_Proxy( 
-    IShellMenu * This,
-    /* [out] */ HMENU *phmenu,
-    /* [out] */ HWND *phwnd,
-    /* [out] */ DWORD *pdwFlags);
-
-
-void __RPC_STUB IShellMenu_GetMenu_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-HRESULT STDMETHODCALLTYPE IShellMenu_InvalidateItem_Proxy( 
-    IShellMenu * This,
-    /* [in] */ LPSMDATA psmd,
-    DWORD dwFlags);
-
-
-void __RPC_STUB IShellMenu_InvalidateItem_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-HRESULT STDMETHODCALLTYPE IShellMenu_GetState_Proxy( 
-    IShellMenu * This,
-    /* [out] */ LPSMDATA psmd);
-
-
-void __RPC_STUB IShellMenu_GetState_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-HRESULT STDMETHODCALLTYPE IShellMenu_SetMenuToolbar_Proxy( 
-    IShellMenu * This,
-    /* [in] */ IUnknown *punk,
-    DWORD dwFlags);
-
-
-void __RPC_STUB IShellMenu_SetMenuToolbar_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-
-#endif 	/* __IShellMenu_INTERFACE_DEFINED__ */
+#endif 	/* __ICDBurnExt_INTERFACE_DEFINED__ */
 
 
 
@@ -12979,6 +12449,14 @@ class DECLSPEC_UUID("fbeb8a05-beee-4442-804e-409d6c4515e9")
 CDBurn;
 #endif
 
+EXTERN_C const CLSID CLSID_AddressBarParser;
+
+#ifdef __cplusplus
+
+class DECLSPEC_UUID("e0e11a09-5cb8-4b6c-8332-e00720a168f2")
+AddressBarParser;
+#endif
+
 EXTERN_C const CLSID CLSID_TaskbarList;
 
 #ifdef __cplusplus
@@ -13060,12 +12538,12 @@ PassportWizard;
 #endif
 #endif /* __ShellObjects_LIBRARY_DEFINED__ */
 
-/* interface __MIDL_itf_shobjidl_0261 */
+/* interface __MIDL_itf_shobjidl_0254 */
 /* [local] */ 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0261_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0261_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0254_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_0254_v0_0_s_ifspec;
 
 /* Additional Prototypes for ALL interfaces */
 
@@ -13118,56 +12596,6 @@ unsigned long             __RPC_USER  VARIANT_UserSize(     unsigned long *, uns
 unsigned char * __RPC_USER  VARIANT_UserMarshal(  unsigned long *, unsigned char *, VARIANT * ); 
 unsigned char * __RPC_USER  VARIANT_UserUnmarshal(unsigned long *, unsigned char *, VARIANT * ); 
 void                      __RPC_USER  VARIANT_UserFree(     unsigned long *, VARIANT * ); 
-
-unsigned long             __RPC_USER  BSTR_UserSize64(     unsigned long *, unsigned long            , BSTR * ); 
-unsigned char * __RPC_USER  BSTR_UserMarshal64(  unsigned long *, unsigned char *, BSTR * ); 
-unsigned char * __RPC_USER  BSTR_UserUnmarshal64(unsigned long *, unsigned char *, BSTR * ); 
-void                      __RPC_USER  BSTR_UserFree64(     unsigned long *, BSTR * ); 
-
-unsigned long             __RPC_USER  HBITMAP_UserSize64(     unsigned long *, unsigned long            , HBITMAP * ); 
-unsigned char * __RPC_USER  HBITMAP_UserMarshal64(  unsigned long *, unsigned char *, HBITMAP * ); 
-unsigned char * __RPC_USER  HBITMAP_UserUnmarshal64(unsigned long *, unsigned char *, HBITMAP * ); 
-void                      __RPC_USER  HBITMAP_UserFree64(     unsigned long *, HBITMAP * ); 
-
-unsigned long             __RPC_USER  HGLOBAL_UserSize64(     unsigned long *, unsigned long            , HGLOBAL * ); 
-unsigned char * __RPC_USER  HGLOBAL_UserMarshal64(  unsigned long *, unsigned char *, HGLOBAL * ); 
-unsigned char * __RPC_USER  HGLOBAL_UserUnmarshal64(unsigned long *, unsigned char *, HGLOBAL * ); 
-void                      __RPC_USER  HGLOBAL_UserFree64(     unsigned long *, HGLOBAL * ); 
-
-unsigned long             __RPC_USER  HICON_UserSize64(     unsigned long *, unsigned long            , HICON * ); 
-unsigned char * __RPC_USER  HICON_UserMarshal64(  unsigned long *, unsigned char *, HICON * ); 
-unsigned char * __RPC_USER  HICON_UserUnmarshal64(unsigned long *, unsigned char *, HICON * ); 
-void                      __RPC_USER  HICON_UserFree64(     unsigned long *, HICON * ); 
-
-unsigned long             __RPC_USER  HMENU_UserSize64(     unsigned long *, unsigned long            , HMENU * ); 
-unsigned char * __RPC_USER  HMENU_UserMarshal64(  unsigned long *, unsigned char *, HMENU * ); 
-unsigned char * __RPC_USER  HMENU_UserUnmarshal64(unsigned long *, unsigned char *, HMENU * ); 
-void                      __RPC_USER  HMENU_UserFree64(     unsigned long *, HMENU * ); 
-
-unsigned long             __RPC_USER  HWND_UserSize64(     unsigned long *, unsigned long            , HWND * ); 
-unsigned char * __RPC_USER  HWND_UserMarshal64(  unsigned long *, unsigned char *, HWND * ); 
-unsigned char * __RPC_USER  HWND_UserUnmarshal64(unsigned long *, unsigned char *, HWND * ); 
-void                      __RPC_USER  HWND_UserFree64(     unsigned long *, HWND * ); 
-
-unsigned long             __RPC_USER  LPCITEMIDLIST_UserSize64(     unsigned long *, unsigned long            , LPCITEMIDLIST * ); 
-unsigned char * __RPC_USER  LPCITEMIDLIST_UserMarshal64(  unsigned long *, unsigned char *, LPCITEMIDLIST * ); 
-unsigned char * __RPC_USER  LPCITEMIDLIST_UserUnmarshal64(unsigned long *, unsigned char *, LPCITEMIDLIST * ); 
-void                      __RPC_USER  LPCITEMIDLIST_UserFree64(     unsigned long *, LPCITEMIDLIST * ); 
-
-unsigned long             __RPC_USER  LPITEMIDLIST_UserSize64(     unsigned long *, unsigned long            , LPITEMIDLIST * ); 
-unsigned char * __RPC_USER  LPITEMIDLIST_UserMarshal64(  unsigned long *, unsigned char *, LPITEMIDLIST * ); 
-unsigned char * __RPC_USER  LPITEMIDLIST_UserUnmarshal64(unsigned long *, unsigned char *, LPITEMIDLIST * ); 
-void                      __RPC_USER  LPITEMIDLIST_UserFree64(     unsigned long *, LPITEMIDLIST * ); 
-
-unsigned long             __RPC_USER  LPSAFEARRAY_UserSize64(     unsigned long *, unsigned long            , LPSAFEARRAY * ); 
-unsigned char * __RPC_USER  LPSAFEARRAY_UserMarshal64(  unsigned long *, unsigned char *, LPSAFEARRAY * ); 
-unsigned char * __RPC_USER  LPSAFEARRAY_UserUnmarshal64(unsigned long *, unsigned char *, LPSAFEARRAY * ); 
-void                      __RPC_USER  LPSAFEARRAY_UserFree64(     unsigned long *, LPSAFEARRAY * ); 
-
-unsigned long             __RPC_USER  VARIANT_UserSize64(     unsigned long *, unsigned long            , VARIANT * ); 
-unsigned char * __RPC_USER  VARIANT_UserMarshal64(  unsigned long *, unsigned char *, VARIANT * ); 
-unsigned char * __RPC_USER  VARIANT_UserUnmarshal64(unsigned long *, unsigned char *, VARIANT * ); 
-void                      __RPC_USER  VARIANT_UserFree64(     unsigned long *, VARIANT * ); 
 
 /* end of Additional Prototypes */
 

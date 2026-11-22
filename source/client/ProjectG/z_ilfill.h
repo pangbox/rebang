@@ -5,6 +5,12 @@
 // PCH and TUs, but it will take a while.
 
 // clang-format off
+#define ILNUMSDK4(n) typedef int n##0; typedef int n##1; typedef int n##2; typedef int n##3;
+#define ILNUMSDK16(n) ILNUMSDK4(n##a) ILNUMSDK4(n##b) ILNUMSDK4(n##c) ILNUMSDK4(n##d)
+
+#define ILNUMSDK_ATL typedef int SDKNUM_ATL_0; typedef int SDKNUM_ATL_1; typedef int SDKNUM_ATL_2;
+#define ILNUMSDK_LATE ILNUMSDK16(SDKNUM_LATE_a) ILNUMSDK16(SDKNUM_LATE_b) ILNUMSDK4(SDKNUM_LATE_c) ILNUMSDK4(SDKNUM_LATE_d) typedef int SDKNUM_LATE_40; typedef int SDKNUM_LATE_41; typedef int SDKNUM_LATE_42;
+
 #define ILFILL4 v += 1; v += 1; v += 1; v += 1;
 #define ILFILL16 ILFILL4 ILFILL4 ILFILL4 ILFILL4
 #define ILFILL64 ILFILL16 ILFILL16 ILFILL16 ILFILL16
@@ -30,7 +36,7 @@
 	{ \
 		struct Pad \
 		{ \
-			static void g(int v) { ILFILL256 ILFILL16 ILFILL4 v += 1; } \
+			static void g(int v) { ILFILL256 ILFILL16 ILFILL4 v += 1; v += 1; v += 1; v += 1; v += 1; v += 1; v += 1; } \
 		}; \
 	}
 
@@ -40,7 +46,7 @@
 		struct Pad \
 		{ \
 			int v; \
-			void g() { ILFILL64 ILFILL16 v += 1; } \
+			void g() { ILFILL64 ILFILL16 v += 1; v += 1; } \
 		}; \
 	}
 
@@ -138,7 +144,7 @@
 		struct Pad \
 		{ \
 			int v; \
-			void g() { ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL64 ILFILL64 v += 1; } \
+			void g() { ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL64 ILFILL64 v += 1; v += 1; } \
 		}; \
 	}
 
@@ -148,7 +154,7 @@
 		struct Pad \
 		{ \
 			int v; \
-			void g() { ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL64 ILFILL64 ILFILL64 ILFILL16 ILFILL16 ILFILL16 v += 1; } \
+			void g() { ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL256 ILFILL64 ILFILL64 ILFILL64 ILFILL16 ILFILL16 ILFILL16 v += 1; v += 1; } \
 		}; \
 	}
 

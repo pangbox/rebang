@@ -1,5 +1,6 @@
 /tools/VC7.1/** -text
 /tools/PlatformSDK-Aug2002/** -text
+/tools/WDK7600/** -text
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf

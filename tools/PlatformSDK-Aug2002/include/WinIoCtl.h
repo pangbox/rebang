@@ -173,8 +173,8 @@ DEFINE_GUID(GUID_DEVINTERFACE_SERENUM_BUS_ENUMERATOR, 0x4D36E978L, 0xE325, 0x11C
 //   METHOD_DIRECT_FROM_HARDWARE (reads, aka METHOD_OUT_DIRECT)
 //
 
-#define METHOD_DIRECT_TO_HARDWARE       METHOD_IN_DIRECT
-#define METHOD_DIRECT_FROM_HARDWARE     METHOD_OUT_DIRECT
+#define METHOD_DIRECT_TO_HARDWARE       METHOD_OUT_DIRECT
+#define METHOD_DIRECT_FROM_HARDWARE     METHOD_IN_DIRECT
 
 //
 // Define the access check value for any access
@@ -308,19 +308,6 @@ typedef struct _STORAGE_DEVICE_NUMBER {
 typedef struct _STORAGE_BUS_RESET_REQUEST {
     BYTE  PathId;
 } STORAGE_BUS_RESET_REQUEST, *PSTORAGE_BUS_RESET_REQUEST;
-
-//
-// Break reservation is sent to the Adapter/FDO with the given lun information.
-//
-
-typedef struct STORAGE_BREAK_RESERVATION_REQUEST {
-	DWORD Length;
-	BYTE  _unused;
-    BYTE  PathId;
-    BYTE  TargetId;
-    BYTE  Lun;
-} STORAGE_BREAK_RESERVATION_REQUEST, *PSTORAGE_BREAK_RESERVATION_REQUEST;
-			
 
 //
 // IOCTL_STORAGE_MEDIA_REMOVAL disables the mechanism
@@ -639,7 +626,7 @@ typedef struct _STORAGE_PREDICT_FAILURE
 
 #define IOCTL_DISK_GET_CACHE_INFORMATION    CTL_CODE(IOCTL_DISK_BASE, 0x0035, METHOD_BUFFERED, FILE_READ_ACCESS)
 #define IOCTL_DISK_SET_CACHE_INFORMATION    CTL_CODE(IOCTL_DISK_BASE, 0x0036, METHOD_BUFFERED, FILE_READ_ACCESS | FILE_WRITE_ACCESS)
-#define OBSOLETE_DISK_GET_WRITE_CACHE_STATE CTL_CODE(IOCTL_DISK_BASE, 0x0037, METHOD_BUFFERED, FILE_READ_ACCESS)
+#define IOCTL_DISK_GET_WRITE_CACHE_STATE    CTL_CODE(IOCTL_DISK_BASE, 0x0037, METHOD_BUFFERED, FILE_READ_ACCESS)
 
 #define IOCTL_DISK_DELETE_DRIVE_LAYOUT      CTL_CODE(IOCTL_DISK_BASE, 0x0040, METHOD_BUFFERED, FILE_READ_ACCESS | FILE_WRITE_ACCESS)
 
@@ -1217,7 +1204,7 @@ typedef struct _DISK_PARTITION_INFO {
 //
 
 #define DiskGeometryGetPartition(Geometry)\
-                        ((PDISK_PARTITION_INFO)((Geometry)->Data))
+                        ((PDISK_PARTITION_INFO)((Geometry)+1))
 
 #define DiskGeometryGetDetect(Geometry)\
                         ((PDISK_DETECTION_INFO)(((DWORD_PTR)DiskGeometryGetPartition(Geometry)+\
@@ -1266,6 +1253,13 @@ typedef enum {
     KeepPrefetchedData,
     KeepReadData
 } DISK_CACHE_RETENTION_PRIORITY;
+
+typedef enum _DISK_WRITE_CACHE_STATE {
+    DiskWriteCacheNormal,
+    DiskWriteCacheForceDisable,
+    DiskWriteCacheDisableNotSupported
+} DISK_WRITE_CACHE_STATE, *PDISK_WRITE_CACHE_STATE;
+
 
 typedef struct _DISK_CACHE_INFORMATION {
 

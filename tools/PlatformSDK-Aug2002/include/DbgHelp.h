@@ -202,25 +202,21 @@ typedef BOOL (CALLBACK WINAPI *PSYMBOLSERVERCALLBACKPROC)(UINT_PTR action, ULONG
 typedef UINT_PTR (WINAPI *PSYMBOLSERVERGETOPTIONSPROC)();
 typedef BOOL (WINAPI *PSYMBOLSERVERPINGPROC)(LPCSTR);
 
-#define SSRVOPT_CALLBACK            0x0001
-#define SSRVOPT_DWORD               0x0002
-#define SSRVOPT_DWORDPTR            0x0004
-#define SSRVOPT_GUIDPTR             0x0008
-#define SSRVOPT_OLDGUIDPTR          0x0010
-#define SSRVOPT_UNATTENDED          0x0020
-#define SSRVOPT_NOCOPY              0x0040
-#define SSRVOPT_PARENTWIN           0x0080
-#define SSRVOPT_PARAMTYPE           0x0100
-#define SSRVOPT_SECURE              0x0200
-#define SSRVOPT_TRACE               0x0400
-#define SSRVOPT_SETCONTEXT          0x0800
-#define SSRVOPT_PROXY               0x1000
-#define SSRVOPT_DOWNSTREAM_STORE    0x2000
-#define SSRVOPT_RESET               ((ULONG_PTR)-1)
+#define SSRVOPT_CALLBACK    0x001
+#define SSRVOPT_DWORD       0x002
+#define SSRVOPT_DWORDPTR    0x004
+#define SSRVOPT_GUIDPTR     0x008
+#define SSRVOPT_OLDGUIDPTR  0x010
+#define SSRVOPT_UNATTENDED  0x020
+#define SSRVOPT_NOCOPY      0x040
+#define SSRVOPT_PARENTWIN   0x080
+#define SSRVOPT_PARAMTYPE   0x100
+#define SSRVOPT_SECURE      0x200
+#define SSRVOPT_TRACE       0x400
+#define SSRVOPT_RESET    ((ULONG_PTR)-1)
 
-#define SSRVACTION_TRACE        1
-#define SSRVACTION_QUERYCANCEL  2
-#define SSRVACTION_EVENT        3
+#define SSRVACTION_TRACE 1
+
 
 #ifndef _WIN64
 // This api won't be ported to Win64 - Fix your code.
@@ -920,19 +916,7 @@ typedef struct _IMAGEHLP_MODULE64 {
     SYM_TYPE                    SymType;                // type of symbols loaded
     CHAR                        ModuleName[32];         // module name
     CHAR                        ImageName[256];         // image name
-    // new elements: 07-Jun-2002
     CHAR                        LoadedImageName[256];   // symbol file name
-    CHAR                        LoadedPdbName[256];     // pdb file name
-    DWORD                       CVSig;                  // Signature of the CV record in the debug directories
-    CHAR			            CVData[MAX_PATH * 3];   // Contents of the CV record
-    DWORD                       PdbSig;                 // Signature of PDB
-    GUID                        PdbSig70;               // Signature of PDB (VC 7 and up)
-    DWORD                       PdbAge;                 // DBI age of pdb
-    BOOL                        PdbUnmatched;           // loaded an unmatched pdb
-    BOOL                        DbgUnmatched;           // loaded an unmatched dbg
-    BOOL                        LineNumbers;            // we have line number information
-    BOOL                        GlobalSymbols;          // we have internal symbol information
-    BOOL                        TypeInfo;               // we have type information
 } IMAGEHLP_MODULE64, *PIMAGEHLP_MODULE64;
 
 typedef struct _IMAGEHLP_MODULE64W {
@@ -945,19 +929,7 @@ typedef struct _IMAGEHLP_MODULE64W {
     SYM_TYPE                    SymType;                // type of symbols loaded
     WCHAR                       ModuleName[32];         // module name
     WCHAR                       ImageName[256];         // image name
-    // new elements: 07-Jun-2002
     WCHAR                       LoadedImageName[256];   // symbol file name
-    WCHAR                       LoadedPdbName[256];     // pdb file name
-    DWORD                       CVSig;                  // Signature of the CV record in the debug directories
-    WCHAR			            CVData[MAX_PATH * 3];   // Contents of the CV record
-    DWORD                       PdbSig;                 // Signature of PDB
-    GUID                        PdbSig70;               // Signature of PDB (VC 7 and up)
-    DWORD                       PdbAge;                 // DBI age of pdb
-    BOOL                        PdbUnmatched;           // loaded an unmatched pdb
-    BOOL                        DbgUnmatched;           // loaded an unmatched dbg
-    BOOL                        LineNumbers;            // we have line number information
-    BOOL                        GlobalSymbols;          // we have internal symbol information
-    BOOL                        TypeInfo;               // we have type information
 } IMAGEHLP_MODULEW64, *PIMAGEHLP_MODULEW64;
 
 #if !defined(_IMAGEHLP_SOURCE_) && defined(_IMAGEHLP64)
@@ -1116,32 +1088,10 @@ typedef struct _IMAGEHLP_DUPLICATE_SYMBOL {
 // If dbghelp ever needs to display graphical UI, it will use this as the parent window.
 
 BOOL
-IMAGEAPI
 SymSetParentWindow(
     HWND hwnd
     );
 
-PCHAR
-IMAGEAPI
-SymSetHomeDirectory(
-    PCSTR dir
-    );
-
-PCHAR
-IMAGEAPI
-SymGetHomeDirectory(
-    DWORD  type,
-    PSTR   dir,
-    size_t size
-    );
-    
-typedef enum {
-    hdBase = 0, // root directory for dbghelp
-    hdSym,      // where symbols are stored
-    hdSrc,      // where source is stored
-    hdMax       // end marker
-};
-    
 //
 // options that are set/returned by SymSetOptions() & SymGetOptions()
 // these are used as a mask
@@ -1165,7 +1115,6 @@ typedef enum {
 #define SYMOPT_AUTO_PUBLICS             0x00010000
 #define SYMOPT_NO_IMAGE_SEARCH          0x00020000
 #define SYMOPT_SECURE                   0x00040000
-#define SYMOPT_NO_PROMPTS               0x00080000
 
 #define SYMOPT_DEBUG                    0x80000000
 
@@ -1248,7 +1197,6 @@ SymEnumerateSymbolsW64(
     IN PSYM_ENUMSYMBOLS_CALLBACK64W EnumSymbolsCallback,
     IN PVOID                        UserContext
     );
-
 
 #if !defined(_IMAGEHLP_SOURCE_) && defined(_IMAGEHLP64)
 #define SymEnumerateSymbols SymEnumerateSymbols64
@@ -1401,33 +1349,6 @@ SymGetSymPrev(
     IN OUT PIMAGEHLP_SYMBOL  Symbol
     );
 #endif
-
-typedef struct _SRCCODEINFO {
-    DWORD   SizeOfStruct;           // set to sizeof(SRCCODEINFO)
-    PVOID   Key;                    // not used
-    DWORD64 ModBase;                // base address of module this applies to
-    CHAR    Obj[MAX_PATH + 1];      // the object file within the module
-    CHAR    FileName[MAX_PATH + 1]; // full filename
-    DWORD   LineNumber;             // line number in file
-    DWORD64 Address;                // first instruction of line
-} SRCCODEINFO, *PSRCCODEINFO;
-
-typedef BOOL
-(CALLBACK *PSYM_ENUMLINES_CALLBACK)(
-    PSRCCODEINFO LineInfo,
-    PVOID      UserContext
-    );
-
-BOOL
-IMAGEAPI
-SymEnumLines(
-    IN  HANDLE  hProcess,
-    IN  ULONG64 Base,
-    IN  PCSTR   Obj,
-    IN  PCSTR   File,
-    IN  PSYM_ENUMLINES_CALLBACK EnumLinesCallback,
-    IN  PVOID   UserContext
-    );
 
 BOOL
 IMAGEAPI
@@ -1731,15 +1652,6 @@ SymFromAddr(
     IN OUT PSYMBOL_INFO     Symbol
     );
 
-BOOL
-IMAGEAPI
-SymFromToken(
-    IN  HANDLE              hProcess,
-    IN  DWORD64             Base,
-    IN  DWORD               Token,
-    IN OUT PSYMBOL_INFO     Symbol
-    );
-    
 // While SymFromName will provide a symbol from a name,
 // SymEnumSymbols can provide the same matching information
 // for ALL symbols with a matching name, even regular
@@ -1779,9 +1691,6 @@ SymEnumSymbolsForAddr(
     IN PSYM_ENUMERATESYMBOLS_CALLBACK    EnumSymbolsCallback,
     IN PVOID                        UserContext
     );
-
-#define SYMENUMFLAG_FULLSRCH        1
-#define SYMENUMFLAG_SPEEDSRCH       2
 
 typedef enum _IMAGEHLP_SYMBOL_TYPE_INFO {
     TI_GET_SYMTAG,
@@ -2032,15 +1941,8 @@ SymEnumSym(
 
 #include <pshpack4.h>
 
-#if defined(_MSC_VER)
-#if _MSC_VER >= 800
-#if _MSC_VER >= 1200
-#pragma warning(push)
-#endif
-#pragma warning(disable:4200)    /* Zero length array */
-#pragma warning(disable:4201)    /* Nameless struct/union */
-#endif
-#endif
+#pragma warning(disable:4200) // Zero length array
+
 
 #define MINIDUMP_SIGNATURE ('PMDM')
 #define MINIDUMP_VERSION   (42899)
@@ -2142,66 +2044,15 @@ typedef enum _MINIDUMP_STREAM_TYPE {
 // Operating System specific information.
 // 
 
-//
-// CPU information is obtained from one of two places.
-//
-//  1) On x86 computers, CPU_INFORMATION is obtained from the CPUID
-//     instruction. You must use the X86 portion of the union for X86
-//     computers.
-//
-//  2) On non-x86 architectures, CPU_INFORMATION is obtained by calling
-//     IsProcessorFeatureSupported().
-//
+#if defined(_MSC_VER)
+#if _MSC_VER >= 800
+#if _MSC_VER >= 1200
+#pragma warning(push)
+#endif
+#pragma warning(disable:4201)    /* Nameless struct/union */
+#endif
+#endif
 
-typedef union _CPU_INFORMATION {
-
-    //
-    // X86 platforms use CPUID function to obtain processor information.
-    //
-    
-    struct {
-
-        //
-        // CPUID Subfunction 0, register EAX (VendorId [0]),
-        // EBX (VendorId [1]) and ECX (VendorId [2]).
-        //
-        
-        ULONG32 VendorId [ 3 ];
-        
-        //
-        // CPUID Subfunction 1, register EAX
-        //
-        
-        ULONG32 VersionInformation;
-
-        //
-        // CPUID Subfunction 1, register EDX
-        //
-        
-        ULONG32 FeatureInformation;
-        
-
-        //
-        // CPUID, Subfunction 80000001, register EBX. This will only
-        // be obtained if the vendor id is "AuthenticAMD".
-        //
-        
-        ULONG32 AMDExtendedCpuFeatures;
-
-    } X86CpuInfo;
-
-    //
-    // Non-x86 platforms use processor feature flags.
-    //
-    
-    struct {
-
-        ULONG64 ProcessorFeatures [ 2 ];
-        
-    } OtherCpuInfo;
-
-} CPU_INFORMATION, *PCPU_INFORMATION;
-        
 typedef struct _MINIDUMP_SYSTEM_INFO {
 
     //
@@ -2246,10 +2097,79 @@ typedef struct _MINIDUMP_SYSTEM_INFO {
         };
     };
 
-    CPU_INFORMATION Cpu;
+    //
+    // CPU information is obtained from one of two places.
+    //
+    //  1) On x86 computers, CPU_INFORMATION is obtained from the CPUID
+    //     instruction. You must use the X86 portion of the union for X86
+    //     computers.
+    //
+    //  2) On non-x86 architectures, CPU_INFORMATION is obtained by calling
+    //     IsProcessorFeatureSupported().
+    //
+    
+    union _CPU_INFORMATION {
+
+        //
+        // X86 platforms use CPUID function to obtain processor information.
+        //
+        
+        struct {
+
+            //
+            // CPUID Subfunction 0, register EAX (VendorId [0]),
+            // EBX (VendorId [1]) and ECX (VendorId [2]).
+            //
+            
+            ULONG32 VendorId [ 3 ];
+            
+            //
+            // CPUID Subfunction 1, register EAX
+            //
+            
+            ULONG32 VersionInformation;
+
+            //
+            // CPUID Subfunction 1, register EDX
+            //
+            
+            ULONG32 FeatureInformation;
+            
+
+            //
+            // CPUID, Subfunction 80000001, register EBX. This will only
+            // be obtained if the vendor id is "AuthenticAMD".
+            //
+            
+            ULONG32 AMDExtendedCpuFeatures;
+    
+        } X86CpuInfo;
+
+        //
+        // Non-x86 platforms use processor feature flags.
+        //
+        
+        struct {
+
+            ULONG64 ProcessorFeatures [ 2 ];
+            
+        } OtherCpuInfo;
+        
+    } Cpu;
 
 } MINIDUMP_SYSTEM_INFO, *PMINIDUMP_SYSTEM_INFO;
 
+typedef union _CPU_INFORMATION CPU_INFORMATION, *PCPU_INFORMATION;
+
+#if defined(_MSC_VER)
+#if _MSC_VER >= 800
+#if _MSC_VER >= 1200
+#pragma warning(pop)
+#else
+#pragma warning(disable:4201)    /* Nameless struct/union */
+#endif
+#endif
+#endif
 
 //
 // The minidump thread contains standard thread
@@ -2393,13 +2313,6 @@ typedef struct _MINIDUMP_EXCEPTION_INFORMATION {
     BOOL ClientPointers;
 } MINIDUMP_EXCEPTION_INFORMATION, *PMINIDUMP_EXCEPTION_INFORMATION;
 
-typedef struct _MINIDUMP_EXCEPTION_INFORMATION64 {
-    DWORD ThreadId;
-    ULONG64 ExceptionRecord;
-    ULONG64 ContextRecord;
-    BOOL ClientPointers;
-} MINIDUMP_EXCEPTION_INFORMATION64, *PMINIDUMP_EXCEPTION_INFORMATION64;
-
 
 //
 // Support for capturing system handle state at the time of the dump.
@@ -2525,7 +2438,6 @@ typedef enum _MINIDUMP_CALLBACK_TYPE {
     ThreadExCallback,
     IncludeThreadCallback,
     IncludeModuleCallback,
-    MemoryCallback,
 } MINIDUMP_CALLBACK_TYPE;
 
 
@@ -2610,10 +2522,6 @@ typedef struct _MINIDUMP_CALLBACK_OUTPUT {
     union {
         ULONG ModuleWriteFlags;
         ULONG ThreadWriteFlags;
-        struct {
-            ULONG64 MemoryBase;
-            ULONG MemorySize;
-        };
     };
 } MINIDUMP_CALLBACK_OUTPUT, *PMINIDUMP_CALLBACK_OUTPUT;
 
@@ -2666,13 +2574,6 @@ typedef struct _MINIDUMP_CALLBACK_OUTPUT {
 // The virtual address space can be scanned for various types
 // of memory to be included in the dump.
 //
-// Code which is concerned with potentially private information
-// getting into the minidump can set a flag that automatically
-// modifies all existing and future flags to avoid placing
-// unnecessary data in the dump.  Basic data, such as stack
-// information, will still be included but optional data, such
-// as indirect memory, will not.
-//
 
 typedef enum _MINIDUMP_TYPE {
     MiniDumpNormal                         = 0x0000,
@@ -2686,7 +2587,6 @@ typedef enum _MINIDUMP_TYPE {
     MiniDumpFilterModulePaths              = 0x0080,
     MiniDumpWithProcessThreadData          = 0x0100,
     MiniDumpWithPrivateReadWriteMemory     = 0x0200,
-    MiniDumpWithoutOptionalData            = 0x0400,
 } MINIDUMP_TYPE;
 
 
@@ -2759,17 +2659,6 @@ MiniDumpReadDumpStream(
     OUT PVOID * StreamPointer, OPTIONAL
     OUT ULONG * StreamSize OPTIONAL
     );
-
-#if defined(_MSC_VER)
-#if _MSC_VER >= 800
-#if _MSC_VER >= 1200
-#pragma warning(pop)
-#else
-#pragma warning(default:4200)    /* Zero length array */
-#pragma warning(default:4201)    /* Nameless struct/union */
-#endif
-#endif
-#endif
 
 #include <poppack.h>
 

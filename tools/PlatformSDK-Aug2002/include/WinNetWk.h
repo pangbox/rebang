@@ -87,7 +87,6 @@ extern "C" {
 #define     WNNC_NET_LOCK        0x00350000
 #define     WNNC_NET_TERMSRV     0x00360000
 #define     WNNC_NET_SRT         0x00370000
-#define     WNNC_NET_QUINCY      0x00380000
 
 #define     WNNC_CRED_MANAGER   0xFFFF0000
 

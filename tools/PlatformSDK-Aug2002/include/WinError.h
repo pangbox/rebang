@@ -3530,7 +3530,7 @@
 //
 // MessageText:
 //
-//  This operation is not supported on a computer running Windows Server 2003 for Small Business Server
+//  This operation is not supported on a Microsoft Small Business Server
 //
 #define ERROR_NOT_SUPPORTED_ON_SBS       1254L
 
@@ -3774,15 +3774,6 @@
 //  %1 is a 16-bit application. You do not have permissions to execute 16-bit applications. Check your permissions with your system administrator.
 //
 #define ERROR_VDM_DISALLOWED             1286L
-
-//
-// MessageId: ERROR_UNIDENTIFIED_ERROR
-//
-// MessageText:
-//
-//  Insufficient information exists to identify the cause of failure.
-//
-#define ERROR_UNIDENTIFIED_ERROR         1287L
 
 
 ///////////////////////////
@@ -8251,15 +8242,6 @@
 //
 #define ERROR_CLEANER_CARTRIDGE_INSTALLED 4340L
 
-//
-// MessageId: ERROR_IEPORT_FULL
-//
-// MessageText:
-//
-//  Cannot use the ieport because it is not empty.
-//
-#define ERROR_IEPORT_FULL                4341L
-
 ////////////////////////////////////////////
 //                                        //
 // NT Remote Storage Service Error Codes  //
@@ -12065,7 +12047,7 @@
 //
 // MessageText:
 //
-//  Synchronization attempt failed because the destination DC is currently waiting to synchronize new partial attributes from source. This condition is normal if a recent schema change modified the partial attribute set. The destination partial attribute set is not a subset of source partial attribute set.
+//  The replication synchronization attempt failed as the destination partial attribute set is not a subset of source partial attribute set.
 //
 #define ERROR_DS_DRA_INCOMPATIBLE_PARTIAL_SET 8464L
 
@@ -13386,7 +13368,7 @@
 //
 // MessageText:
 //
-//  The FSMO role ownership could not be verified because its directory partition has not replicated successfully with atleast one replication partner.
+//  The FSMO role ownership could not be verified because its directory partition has not replicated successfully with atleast one replication partner. 
 //
 #define ERROR_DS_ROLE_NOT_VERIFIED       8610L
 
@@ -13448,15 +13430,6 @@
 //  then it will be disconnected.
 //
 #define ERROR_DS_LDAP_SEND_QUEUE_FULL    8616L
-
-//
-// MessageId: ERROR_DS_DRA_OUT_SCHEDULE_WINDOW
-//
-// MessageText:
-//
-//  The scheduled replication did not take place because the system was too busy to execute the request within the schedule window.  The replication queue is overloaded. Consider reducing the number of partners or decreasing the scheduled replication frequency.
-//
-#define ERROR_DS_DRA_OUT_SCHEDULE_WINDOW 8617L
 
 ///////////////////////////////////////////////////
 //                                                /
@@ -14450,18 +14423,6 @@
 //  a few minutes and try again.
 //
 #define DNS_ERROR_DP_NOT_AVAILABLE       9905L
-
-// DNS_ERROR_DP_FSMO_ERROR               0x000026b2
-//
-// MessageId: DNS_ERROR_DP_FSMO_ERROR
-//
-// MessageText:
-//
-//  The application directory partition operation failed. The domain controller
-//  holding the domain naming master role is down or unable to service the
-//  request or is not running Windows Server 2003.
-//
-#define DNS_ERROR_DP_FSMO_ERROR          9906L
 
 ///////////////////////////////////////////////////
 //                                               //
@@ -22759,7 +22720,7 @@ __inline HRESULT HRESULT_FROM_WIN32(long x) { return x <= 0 ? (HRESULT)x : (HRES
 //
 // MessageText:
 //
-//  The client certificate does not contain a valid UPN, or does not match the client name
+//  The client certificate does not contain a valid UPN, or does not match the client name 
 //  in the logon request.  Please contact your administrator.
 //
 #define SEC_E_PKINIT_NAME_MISMATCH       _HRESULT_TYPEDEF_(0x8009033DL)
@@ -22929,7 +22890,7 @@ __inline HRESULT HRESULT_FROM_WIN32(long x) { return x <= 0 ? (HRESULT)x : (HRES
 //
 // MessageText:
 //
-//  The Kerberos subsystem encountered an error.  A service for user protocol request was made
+//  The Kerberos subsystem encountered an error.  A service for user protocol request was made 
 //  against a domain controller which does not support service for user.
 //
 #define SEC_E_NO_S4U_PROT_SUPPORT        _HRESULT_TYPEDEF_(0x80090356L)
@@ -24537,7 +24498,7 @@ __inline HRESULT HRESULT_FROM_WIN32(long x) { return x <= 0 ? (HRESULT)x : (HRES
 //
 // MessageText:
 //
-//  The certificate does not meet or contain the Authenticode(tm) financial extensions.
+//  The certificate does not meet or contain the Authenticode financial extensions.
 //
 #define TRUST_E_FINANCIAL_CRITERIA       _HRESULT_TYPEDEF_(0x8009601EL)
 
@@ -25635,132 +25596,6 @@ __inline HRESULT HRESULT_FROM_WIN32(long x) { return x <= 0 ? (HRESULT)x : (HRES
 //  The Security Configuration Editor (SCE) APIs have been disabled on this Embedded product.
 //
 #define SPAPI_E_SCE_DISABLED             _HRESULT_TYPEDEF_(0x800F0238L)
-
-//
-// MessageId: SPAPI_E_UNKNOWN_EXCEPTION
-//
-// MessageText:
-//
-//  An unknown exception was encountered.
-//
-#define SPAPI_E_UNKNOWN_EXCEPTION        _HRESULT_TYPEDEF_(0x800F0239L)
-
-//
-// MessageId: SPAPI_E_PNP_REGISTRY_ERROR
-//
-// MessageText:
-//
-//  A problem was encountered when accessing the Plug and Play registry database.
-//
-#define SPAPI_E_PNP_REGISTRY_ERROR       _HRESULT_TYPEDEF_(0x800F023AL)
-
-//
-// MessageId: SPAPI_E_REMOTE_REQUEST_UNSUPPORTED
-//
-// MessageText:
-//
-//  The requested operation is not supported for a remote machine.
-//
-#define SPAPI_E_REMOTE_REQUEST_UNSUPPORTED _HRESULT_TYPEDEF_(0x800F023BL)
-
-//
-// MessageId: SPAPI_E_NOT_AN_INSTALLED_OEM_INF
-//
-// MessageText:
-//
-//  The specified file is not an installed OEM INF.
-//
-#define SPAPI_E_NOT_AN_INSTALLED_OEM_INF _HRESULT_TYPEDEF_(0x800F023CL)
-
-//
-// MessageId: SPAPI_E_INF_IN_USE_BY_DEVICES
-//
-// MessageText:
-//
-//  One or more devices are presently installed using the specified INF.
-//
-#define SPAPI_E_INF_IN_USE_BY_DEVICES    _HRESULT_TYPEDEF_(0x800F023DL)
-
-//
-// MessageId: SPAPI_E_DI_FUNCTION_OBSOLETE
-//
-// MessageText:
-//
-//  The requested device install operation is obsolete.
-//
-#define SPAPI_E_DI_FUNCTION_OBSOLETE     _HRESULT_TYPEDEF_(0x800F023EL)
-
-//
-// MessageId: SPAPI_E_NO_AUTHENTICODE_CATALOG
-//
-// MessageText:
-//
-//  A file could not be verified because it does not have an associated catalog signed via Authenticode(tm).
-//
-#define SPAPI_E_NO_AUTHENTICODE_CATALOG  _HRESULT_TYPEDEF_(0x800F023FL)
-
-//
-// MessageId: SPAPI_E_AUTHENTICODE_DISALLOWED
-//
-// MessageText:
-//
-//  Authenticode(tm) signature verification is not supported for the specified INF.
-//
-#define SPAPI_E_AUTHENTICODE_DISALLOWED  _HRESULT_TYPEDEF_(0x800F0240L)
-
-//
-// MessageId: SPAPI_E_AUTHENTICODE_TRUSTED_PUBLISHER
-//
-// MessageText:
-//
-//  The INF was signed with an Authenticode(tm) catalog from a trusted publisher.
-//
-#define SPAPI_E_AUTHENTICODE_TRUSTED_PUBLISHER _HRESULT_TYPEDEF_(0x800F0241L)
-
-//
-// MessageId: SPAPI_E_AUTHENTICODE_TRUST_NOT_ESTABLISHED
-//
-// MessageText:
-//
-//  The publisher of an Authenticode(tm) signed catalog has not yet been established as trusted.
-//
-#define SPAPI_E_AUTHENTICODE_TRUST_NOT_ESTABLISHED _HRESULT_TYPEDEF_(0x800F0242L)
-
-//
-// MessageId: SPAPI_E_AUTHENTICODE_PUBLISHER_NOT_TRUSTED
-//
-// MessageText:
-//
-//  The publisher of an Authenticode(tm) signed catalog was not established as trusted.
-//
-#define SPAPI_E_AUTHENTICODE_PUBLISHER_NOT_TRUSTED _HRESULT_TYPEDEF_(0x800F0243L)
-
-//
-// MessageId: SPAPI_E_SIGNATURE_OSATTRIBUTE_MISMATCH
-//
-// MessageText:
-//
-//  The software was tested for compliance with Windows Logo requirements on a different version of Windows, and may not be compatible with this version.
-//
-#define SPAPI_E_SIGNATURE_OSATTRIBUTE_MISMATCH _HRESULT_TYPEDEF_(0x800F0244L)
-
-//
-// MessageId: SPAPI_E_ONLY_VALIDATE_VIA_AUTHENTICODE
-//
-// MessageText:
-//
-//  The file may only be validated by a catalog signed via Authenticode(tm).
-//
-#define SPAPI_E_ONLY_VALIDATE_VIA_AUTHENTICODE _HRESULT_TYPEDEF_(0x800F0245L)
-
-//
-// MessageId: SPAPI_E_UNRECOVERABLE_STACK_OVERFLOW
-//
-// MessageText:
-//
-//  An unrecoverable stack overflow was encountered.
-//
-#define SPAPI_E_UNRECOVERABLE_STACK_OVERFLOW _HRESULT_TYPEDEF_(0x800F0300L)
 
 //
 // MessageId: SPAPI_E_ERROR_NOT_INSTALLED

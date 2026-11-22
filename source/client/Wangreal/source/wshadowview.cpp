@@ -1,3 +1,10 @@
+// clang-format off
+#define ILNUMSDK4(n) typedef int n##0; typedef int n##1; typedef int n##2; typedef int n##3;
+#define ILNUMSDK16(n) ILNUMSDK4(n##a) ILNUMSDK4(n##b) ILNUMSDK4(n##c) ILNUMSDK4(n##d)
+ILNUMSDK16(SDKNUM_SHADOW_a) ILNUMSDK16(SDKNUM_SHADOW_b) ILNUMSDK16(SDKNUM_SHADOW_c) ILNUMSDK4(SDKNUM_SHADOW_d) typedef int SDKNUM_SHADOW_52; typedef int SDKNUM_SHADOW_53; typedef int SDKNUM_SHADOW_54;
+#undef ILNUMSDK16
+#undef ILNUMSDK4
+// clang-format on
 #include "wpuppet.h"
 #include "wshadowview.h"
 #include "wtextureview.h"

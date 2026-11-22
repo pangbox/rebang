@@ -91,12 +91,6 @@ typedef interface IHttpNegotiate2 IHttpNegotiate2;
 #endif 	/* __IHttpNegotiate2_FWD_DEFINED__ */
 
 
-#ifndef __IWinInetFileStream_FWD_DEFINED__
-#define __IWinInetFileStream_FWD_DEFINED__
-typedef interface IWinInetFileStream IWinInetFileStream;
-#endif 	/* __IWinInetFileStream_FWD_DEFINED__ */
-
-
 #ifndef __IWindowForBindingUI_FWD_DEFINED__
 #define __IWindowForBindingUI_FWD_DEFINED__
 typedef interface IWindowForBindingUI IWindowForBindingUI;
@@ -278,7 +272,6 @@ void __RPC_USER MIDL_user_free( void * );
 
 //---------------------------------------------------------------------------=
 // URL Moniker Interfaces.
-
 
 
 
@@ -1333,8 +1326,7 @@ enum tagBINDSTATUS
 	BINDSTATUS_P3P_HEADER	= BINDSTATUS_POLICY_HREF + 1,
 	BINDSTATUS_SESSION_COOKIE_RECEIVED	= BINDSTATUS_P3P_HEADER + 1,
 	BINDSTATUS_PERSISTENT_COOKIE_RECEIVED	= BINDSTATUS_SESSION_COOKIE_RECEIVED + 1,
-	BINDSTATUS_SESSION_COOKIES_ALLOWED	= BINDSTATUS_PERSISTENT_COOKIE_RECEIVED + 1,
-	BINDSTATUS_CACHECONTROL	= BINDSTATUS_SESSION_COOKIES_ALLOWED + 1
+	BINDSTATUS_SESSION_COOKIES_ALLOWED	= BINDSTATUS_PERSISTENT_COOKIE_RECEIVED + 1
     } 	BINDSTATUS;
 
 
@@ -1992,140 +1984,12 @@ void __RPC_STUB IHttpNegotiate2_GetRootSecurityId_Stub(
 /* [local] */ 
 
 #endif
-#ifndef _LPWININETFILESTREAM_DEFINED
-#define _LPWININETFILESTREAM_DEFINED
-
-
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0185_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0185_v0_0_s_ifspec;
-
-#ifndef __IWinInetFileStream_INTERFACE_DEFINED__
-#define __IWinInetFileStream_INTERFACE_DEFINED__
-
-/* interface IWinInetFileStream */
-/* [unique][uuid][object] */ 
-
-typedef /* [unique] */ IWinInetFileStream *LPWININETFILESTREAM;
-
-
-EXTERN_C const IID IID_IWinInetFileStream;
-
-#if defined(__cplusplus) && !defined(CINTERFACE)
-    
-    MIDL_INTERFACE("F134C4B7-B1F8-4e75-B886-74B90943BECB")
-    IWinInetFileStream : public IUnknown
-    {
-    public:
-        virtual HRESULT STDMETHODCALLTYPE SetHandleForUnlock( 
-            /* [in] */ DWORD_PTR hWinInetLockHandle,
-            /* [in] */ DWORD_PTR dwReserved) = 0;
-        
-        virtual HRESULT STDMETHODCALLTYPE SetDeleteFile( 
-            /* [in] */ DWORD_PTR dwReserved) = 0;
-        
-    };
-    
-#else 	/* C style interface */
-
-    typedef struct IWinInetFileStreamVtbl
-    {
-        BEGIN_INTERFACE
-        
-        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWinInetFileStream * This,
-            /* [in] */ REFIID riid,
-            /* [iid_is][out] */ void **ppvObject);
-        
-        ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWinInetFileStream * This);
-        
-        ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWinInetFileStream * This);
-        
-        HRESULT ( STDMETHODCALLTYPE *SetHandleForUnlock )( 
-            IWinInetFileStream * This,
-            /* [in] */ DWORD_PTR hWinInetLockHandle,
-            /* [in] */ DWORD_PTR dwReserved);
-        
-        HRESULT ( STDMETHODCALLTYPE *SetDeleteFile )( 
-            IWinInetFileStream * This,
-            /* [in] */ DWORD_PTR dwReserved);
-        
-        END_INTERFACE
-    } IWinInetFileStreamVtbl;
-
-    interface IWinInetFileStream
-    {
-        CONST_VTBL struct IWinInetFileStreamVtbl *lpVtbl;
-    };
-
-    
-
-#ifdef COBJMACROS
-
-
-#define IWinInetFileStream_QueryInterface(This,riid,ppvObject)	\
-    (This)->lpVtbl -> QueryInterface(This,riid,ppvObject)
-
-#define IWinInetFileStream_AddRef(This)	\
-    (This)->lpVtbl -> AddRef(This)
-
-#define IWinInetFileStream_Release(This)	\
-    (This)->lpVtbl -> Release(This)
-
-
-#define IWinInetFileStream_SetHandleForUnlock(This,hWinInetLockHandle,dwReserved)	\
-    (This)->lpVtbl -> SetHandleForUnlock(This,hWinInetLockHandle,dwReserved)
-
-#define IWinInetFileStream_SetDeleteFile(This,dwReserved)	\
-    (This)->lpVtbl -> SetDeleteFile(This,dwReserved)
-
-#endif /* COBJMACROS */
-
-
-#endif 	/* C style interface */
-
-
-
-HRESULT STDMETHODCALLTYPE IWinInetFileStream_SetHandleForUnlock_Proxy( 
-    IWinInetFileStream * This,
-    /* [in] */ DWORD_PTR hWinInetLockHandle,
-    /* [in] */ DWORD_PTR dwReserved);
-
-
-void __RPC_STUB IWinInetFileStream_SetHandleForUnlock_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-HRESULT STDMETHODCALLTYPE IWinInetFileStream_SetDeleteFile_Proxy( 
-    IWinInetFileStream * This,
-    /* [in] */ DWORD_PTR dwReserved);
-
-
-void __RPC_STUB IWinInetFileStream_SetDeleteFile_Stub(
-    IRpcStubBuffer *This,
-    IRpcChannelBuffer *_pRpcChannelBuffer,
-    PRPC_MESSAGE _pRpcMessage,
-    DWORD *_pdwStubPhase);
-
-
-
-#endif 	/* __IWinInetFileStream_INTERFACE_DEFINED__ */
-
-
-/* interface __MIDL_itf_urlmon_0186 */
-/* [local] */ 
-
-#endif
 #ifndef _LPWINDOWFORBINDINGUI_DEFINED
 #define _LPWINDOWFORBINDINGUI_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0186_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0186_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0185_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0185_v0_0_s_ifspec;
 
 #ifndef __IWindowForBindingUI_INTERFACE_DEFINED__
 #define __IWindowForBindingUI_INTERFACE_DEFINED__
@@ -2222,7 +2086,7 @@ void __RPC_STUB IWindowForBindingUI_GetWindow_Stub(
 #endif 	/* __IWindowForBindingUI_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0187 */
+/* interface __MIDL_itf_urlmon_0186 */
 /* [local] */ 
 
 #endif
@@ -2230,8 +2094,8 @@ void __RPC_STUB IWindowForBindingUI_GetWindow_Stub(
 #define _LPCODEINSTALL_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0187_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0187_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0186_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0186_v0_0_s_ifspec;
 
 #ifndef __ICodeInstall_INTERFACE_DEFINED__
 #define __ICodeInstall_INTERFACE_DEFINED__
@@ -2356,7 +2220,7 @@ void __RPC_STUB ICodeInstall_OnCodeInstallProblem_Stub(
 #endif 	/* __ICodeInstall_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0188 */
+/* interface __MIDL_itf_urlmon_0187 */
 /* [local] */ 
 
 #endif
@@ -2364,8 +2228,8 @@ void __RPC_STUB ICodeInstall_OnCodeInstallProblem_Stub(
 #define _LPWININETINFO_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0188_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0188_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0187_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0187_v0_0_s_ifspec;
 
 #ifndef __IWinInetInfo_INTERFACE_DEFINED__
 #define __IWinInetInfo_INTERFACE_DEFINED__
@@ -2465,7 +2329,7 @@ void __RPC_STUB IWinInetInfo_RemoteQueryOption_Stub(
 #endif 	/* __IWinInetInfo_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0189 */
+/* interface __MIDL_itf_urlmon_0188 */
 /* [local] */ 
 
 #endif
@@ -2474,8 +2338,8 @@ void __RPC_STUB IWinInetInfo_RemoteQueryOption_Stub(
 #define _LPHTTPSECURITY_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0189_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0189_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0188_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0188_v0_0_s_ifspec;
 
 #ifndef __IHttpSecurity_INTERFACE_DEFINED__
 #define __IHttpSecurity_INTERFACE_DEFINED__
@@ -2578,7 +2442,7 @@ void __RPC_STUB IHttpSecurity_OnSecurityProblem_Stub(
 #endif 	/* __IHttpSecurity_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0190 */
+/* interface __MIDL_itf_urlmon_0189 */
 /* [local] */ 
 
 #endif
@@ -2586,8 +2450,8 @@ void __RPC_STUB IHttpSecurity_OnSecurityProblem_Stub(
 #define _LPWININETHTTPINFO_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0190_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0190_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0189_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0189_v0_0_s_ifspec;
 
 #ifndef __IWinInetHttpInfo_INTERFACE_DEFINED__
 #define __IWinInetHttpInfo_INTERFACE_DEFINED__
@@ -2703,7 +2567,7 @@ void __RPC_STUB IWinInetHttpInfo_RemoteQueryInfo_Stub(
 #endif 	/* __IWinInetHttpInfo_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0191 */
+/* interface __MIDL_itf_urlmon_0190 */
 /* [local] */ 
 
 #endif
@@ -2714,8 +2578,8 @@ void __RPC_STUB IWinInetHttpInfo_RemoteQueryInfo_Stub(
 EXTERN_C const GUID SID_BindHost;
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0191_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0191_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0190_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0190_v0_0_s_ifspec;
 
 #ifndef __IBindHost_INTERFACE_DEFINED__
 #define __IBindHost_INTERFACE_DEFINED__
@@ -2886,7 +2750,7 @@ void __RPC_STUB IBindHost_RemoteMonikerBindToObject_Stub(
 #endif 	/* __IBindHost_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0192 */
+/* interface __MIDL_itf_urlmon_0191 */
 /* [local] */ 
 
 #endif
@@ -2965,8 +2829,8 @@ STDAPI HlinkNavigateMoniker(IUnknown *pUnk, IMoniker *pmkTarget);
 #define _LPIINTERNET
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0192_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0192_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0191_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0191_v0_0_s_ifspec;
 
 #ifndef __IInternet_INTERFACE_DEFINED__
 #define __IInternet_INTERFACE_DEFINED__
@@ -3038,7 +2902,7 @@ EXTERN_C const IID IID_IInternet;
 #endif 	/* __IInternet_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0193 */
+/* interface __MIDL_itf_urlmon_0192 */
 /* [local] */ 
 
 #endif
@@ -3046,8 +2910,8 @@ EXTERN_C const IID IID_IInternet;
 #define _LPIINTERNETBINDINFO
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0193_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0193_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0192_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0192_v0_0_s_ifspec;
 
 #ifndef __IInternetBindInfo_INTERFACE_DEFINED__
 #define __IInternetBindInfo_INTERFACE_DEFINED__
@@ -3196,7 +3060,7 @@ void __RPC_STUB IInternetBindInfo_GetBindString_Stub(
 #endif 	/* __IInternetBindInfo_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0194 */
+/* interface __MIDL_itf_urlmon_0193 */
 /* [local] */ 
 
 #endif
@@ -3204,8 +3068,8 @@ void __RPC_STUB IInternetBindInfo_GetBindString_Stub(
 #define _LPIINTERNETPROTOCOLROOT_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0194_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0194_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0193_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0193_v0_0_s_ifspec;
 
 #ifndef __IInternetProtocolRoot_INTERFACE_DEFINED__
 #define __IInternetProtocolRoot_INTERFACE_DEFINED__
@@ -3452,7 +3316,7 @@ void __RPC_STUB IInternetProtocolRoot_Resume_Stub(
 #endif 	/* __IInternetProtocolRoot_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0195 */
+/* interface __MIDL_itf_urlmon_0194 */
 /* [local] */ 
 
 #endif
@@ -3460,8 +3324,8 @@ void __RPC_STUB IInternetProtocolRoot_Resume_Stub(
 #define _LPIINTERNETPROTOCOL_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0195_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0195_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0194_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0194_v0_0_s_ifspec;
 
 #ifndef __IInternetProtocol_INTERFACE_DEFINED__
 #define __IInternetProtocol_INTERFACE_DEFINED__
@@ -3676,7 +3540,7 @@ void __RPC_STUB IInternetProtocol_UnlockRequest_Stub(
 #endif 	/* __IInternetProtocol_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0196 */
+/* interface __MIDL_itf_urlmon_0195 */
 /* [local] */ 
 
 #endif
@@ -3684,8 +3548,8 @@ void __RPC_STUB IInternetProtocol_UnlockRequest_Stub(
 #define _LPIINTERNETPROTOCOLSINK_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0196_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0196_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0195_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0195_v0_0_s_ifspec;
 
 #ifndef __IInternetProtocolSink_INTERFACE_DEFINED__
 #define __IInternetProtocolSink_INTERFACE_DEFINED__
@@ -3860,7 +3724,7 @@ void __RPC_STUB IInternetProtocolSink_ReportResult_Stub(
 #endif 	/* __IInternetProtocolSink_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0197 */
+/* interface __MIDL_itf_urlmon_0196 */
 /* [local] */ 
 
 #endif
@@ -3868,8 +3732,8 @@ void __RPC_STUB IInternetProtocolSink_ReportResult_Stub(
 #define _LPIINTERNETPROTOCOLSINKSTACKABLE_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0197_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0197_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0196_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0196_v0_0_s_ifspec;
 
 #ifndef __IInternetProtocolSinkStackable_INTERFACE_DEFINED__
 #define __IInternetProtocolSinkStackable_INTERFACE_DEFINED__
@@ -4001,7 +3865,7 @@ void __RPC_STUB IInternetProtocolSinkStackable_RollbackSwitch_Stub(
 #endif 	/* __IInternetProtocolSinkStackable_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0198 */
+/* interface __MIDL_itf_urlmon_0197 */
 /* [local] */ 
 
 #endif
@@ -4009,8 +3873,8 @@ void __RPC_STUB IInternetProtocolSinkStackable_RollbackSwitch_Stub(
 #define _LPIINTERNETSESSION_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0198_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0198_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0197_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0197_v0_0_s_ifspec;
 
 #ifndef __IInternetSession_INTERFACE_DEFINED__
 #define __IInternetSession_INTERFACE_DEFINED__
@@ -4302,7 +4166,7 @@ void __RPC_STUB IInternetSession_GetSessionOption_Stub(
 #endif 	/* __IInternetSession_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0199 */
+/* interface __MIDL_itf_urlmon_0198 */
 /* [local] */ 
 
 #endif
@@ -4310,8 +4174,8 @@ void __RPC_STUB IInternetSession_GetSessionOption_Stub(
 #define _LPIINTERNETTHREADSWITCH_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0199_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0199_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0198_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0198_v0_0_s_ifspec;
 
 #ifndef __IInternetThreadSwitch_INTERFACE_DEFINED__
 #define __IInternetThreadSwitch_INTERFACE_DEFINED__
@@ -4421,7 +4285,7 @@ void __RPC_STUB IInternetThreadSwitch_Continue_Stub(
 #endif 	/* __IInternetThreadSwitch_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0200 */
+/* interface __MIDL_itf_urlmon_0199 */
 /* [local] */ 
 
 #endif
@@ -4429,8 +4293,8 @@ void __RPC_STUB IInternetThreadSwitch_Continue_Stub(
 #define _LPIINTERNETPRIORITY_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0200_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0200_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0199_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0199_v0_0_s_ifspec;
 
 #ifndef __IInternetPriority_INTERFACE_DEFINED__
 #define __IInternetPriority_INTERFACE_DEFINED__
@@ -4546,7 +4410,7 @@ void __RPC_STUB IInternetPriority_GetPriority_Stub(
 #endif 	/* __IInternetPriority_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0201 */
+/* interface __MIDL_itf_urlmon_0200 */
 /* [local] */ 
 
 #endif
@@ -4554,8 +4418,8 @@ void __RPC_STUB IInternetPriority_GetPriority_Stub(
 #define _LPIINTERNETPROTOCOLINFO_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0201_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0201_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0200_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0200_v0_0_s_ifspec;
 
 #ifndef __IInternetProtocolInfo_INTERFACE_DEFINED__
 #define __IInternetProtocolInfo_INTERFACE_DEFINED__
@@ -4822,7 +4686,7 @@ void __RPC_STUB IInternetProtocolInfo_QueryInfo_Stub(
 #endif 	/* __IInternetProtocolInfo_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0202 */
+/* interface __MIDL_itf_urlmon_0201 */
 /* [local] */ 
 
 #endif
@@ -4958,8 +4822,8 @@ EXTERN_C const IID CLSID_InternetZoneManager;
 #define _LPINTERNETSECURITYMGRSITE_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0202_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0202_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0201_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0201_v0_0_s_ifspec;
 
 #ifndef __IInternetSecurityMgrSite_INTERFACE_DEFINED__
 #define __IInternetSecurityMgrSite_INTERFACE_DEFINED__
@@ -5073,7 +4937,7 @@ void __RPC_STUB IInternetSecurityMgrSite_EnableModeless_Stub(
 #endif 	/* __IInternetSecurityMgrSite_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0203 */
+/* interface __MIDL_itf_urlmon_0202 */
 /* [local] */ 
 
 #endif
@@ -5081,8 +4945,8 @@ void __RPC_STUB IInternetSecurityMgrSite_EnableModeless_Stub(
 #define _LPINTERNETSECURITYMANANGER_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0203_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0203_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0202_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0202_v0_0_s_ifspec;
 
 #ifndef __IInternetSecurityManager_INTERFACE_DEFINED__
 #define __IInternetSecurityManager_INTERFACE_DEFINED__
@@ -5438,7 +5302,7 @@ void __RPC_STUB IInternetSecurityManager_GetZoneMappings_Stub(
 #endif 	/* __IInternetSecurityManager_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0204 */
+/* interface __MIDL_itf_urlmon_0203 */
 /* [local] */ 
 
 #endif
@@ -5449,8 +5313,8 @@ void __RPC_STUB IInternetSecurityManager_GetZoneMappings_Stub(
 //since MSHTML maintains the notion of the current URL
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0204_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0204_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0203_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0203_v0_0_s_ifspec;
 
 #ifndef __IInternetHostSecurityManager_INTERFACE_DEFINED__
 #define __IInternetHostSecurityManager_INTERFACE_DEFINED__
@@ -5625,7 +5489,7 @@ void __RPC_STUB IInternetHostSecurityManager_QueryCustomPolicy_Stub(
 #endif 	/* __IInternetHostSecurityManager_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0205 */
+/* interface __MIDL_itf_urlmon_0204 */
 /* [local] */ 
 
 #endif
@@ -5783,8 +5647,8 @@ void __RPC_STUB IInternetHostSecurityManager_QueryCustomPolicy_Stub(
 #define _LPINTERNETZONEMANAGER_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0205_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0205_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0204_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0204_v0_0_s_ifspec;
 
 #ifndef __IInternetZoneManager_INTERFACE_DEFINED__
 #define __IInternetZoneManager_INTERFACE_DEFINED__
@@ -5807,8 +5671,6 @@ enum tagURLZONE
 	URLZONE_USER_MAX	= 10000
     } 	URLZONE;
 
-// Enhanced Security Configuration zone mapping flag for IInternetSecurityManager::SetZoneMapping
-#define URLZONE_ESC_FLAG     0x100
 typedef 
 enum tagURLTEMPLATE
     {	URLTEMPLATE_CUSTOM	= 0,
@@ -6323,7 +6185,7 @@ void __RPC_STUB IInternetZoneManager_CopyTemplatePoliciesToZone_Stub(
 #endif 	/* __IInternetZoneManager_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0206 */
+/* interface __MIDL_itf_urlmon_0205 */
 /* [local] */ 
 
 #endif
@@ -6375,8 +6237,8 @@ typedef struct _tagSOFTDISTINFO *LPSOFTDISTINFO;
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0206_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0206_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0205_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0205_v0_0_s_ifspec;
 
 #ifndef __ISoftDistExt_INTERFACE_DEFINED__
 #define __ISoftDistExt_INTERFACE_DEFINED__
@@ -6555,7 +6417,7 @@ void __RPC_STUB ISoftDistExt_AsyncInstallDistributionUnit_Stub(
 #endif 	/* __ISoftDistExt_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0207 */
+/* interface __MIDL_itf_urlmon_0206 */
 /* [local] */ 
 
 STDAPI GetSoftwareUpdateInfo( LPCWSTR szDistUnit, LPSOFTDISTINFO psdi );
@@ -6565,8 +6427,8 @@ STDAPI SetSoftwareUpdateAdvertisementState( LPCWSTR szDistUnit, DWORD dwAdState,
 #define _LPCATALOGFILEINFO_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0207_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0207_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0206_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0206_v0_0_s_ifspec;
 
 #ifndef __ICatalogFileInfo_INTERFACE_DEFINED__
 #define __ICatalogFileInfo_INTERFACE_DEFINED__
@@ -6682,7 +6544,7 @@ void __RPC_STUB ICatalogFileInfo_GetJavaTrust_Stub(
 #endif 	/* __ICatalogFileInfo_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0208 */
+/* interface __MIDL_itf_urlmon_0207 */
 /* [local] */ 
 
 #endif
@@ -6690,8 +6552,8 @@ void __RPC_STUB ICatalogFileInfo_GetJavaTrust_Stub(
 #define _LPDATAFILTER_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0208_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0208_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0207_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0207_v0_0_s_ifspec;
 
 #ifndef __IDataFilter_INTERFACE_DEFINED__
 #define __IDataFilter_INTERFACE_DEFINED__
@@ -6877,7 +6739,7 @@ void __RPC_STUB IDataFilter_SetEncodingLevel_Stub(
 #endif 	/* __IDataFilter_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0209 */
+/* interface __MIDL_itf_urlmon_0208 */
 /* [local] */ 
 
 #endif
@@ -6894,8 +6756,8 @@ typedef struct _tagPROTOCOLFILTERDATA
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0209_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0209_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0208_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0208_v0_0_s_ifspec;
 
 #ifndef __IEncodingFilterFactory_INTERFACE_DEFINED__
 #define __IEncodingFilterFactory_INTERFACE_DEFINED__
@@ -7034,7 +6896,7 @@ void __RPC_STUB IEncodingFilterFactory_GetDefaultFilter_Stub(
 #endif 	/* __IEncodingFilterFactory_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0210 */
+/* interface __MIDL_itf_urlmon_0209 */
 /* [local] */ 
 
 #endif
@@ -7073,8 +6935,8 @@ EXTERN_C const GUID GUID_CUSTOM_CONFIRMOBJECTSAFETY;
 #define _LPIWRAPPEDPROTOCOL_DEFINED
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0210_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0210_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0209_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0209_v0_0_s_ifspec;
 
 #ifndef __IWrappedProtocol_INTERFACE_DEFINED__
 #define __IWrappedProtocol_INTERFACE_DEFINED__
@@ -7171,14 +7033,14 @@ void __RPC_STUB IWrappedProtocol_GetWrapperCode_Stub(
 #endif 	/* __IWrappedProtocol_INTERFACE_DEFINED__ */
 
 
-/* interface __MIDL_itf_urlmon_0211 */
+/* interface __MIDL_itf_urlmon_0210 */
 /* [local] */ 
 
 #endif
 
 
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0211_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_urlmon_0211_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0210_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_urlmon_0210_v0_0_s_ifspec;
 
 /* Additional Prototypes for ALL interfaces */
 

@@ -1259,7 +1259,6 @@ typedef LPENUMLOGFONTEXA LPENUMLOGFONTEX;
 #define CLIP_MASK               0xf
 #define CLIP_LH_ANGLES          (1<<4)
 #define CLIP_TT_ALWAYS          (2<<4)
-#define CLIP_DFA_DISABLE        (4<<4)
 #define CLIP_EMBEDDED           (8<<4)
 
 #define DEFAULT_QUALITY         0

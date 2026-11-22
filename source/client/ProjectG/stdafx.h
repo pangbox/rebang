@@ -1,4 +1,8 @@
 #pragma once
+// clang-format off
+#define ILFILLSDK inline void SdkPchPad(int v) { v += 1; v += 1; v += 1; }
+#define ILNUMSDK_EARLY typedef int SDKNUM_EARLY_0; typedef int SDKNUM_EARLY_1; typedef int SDKNUM_EARLY_2; typedef int SDKNUM_EARLY_3; typedef int SDKNUM_EARLY_4;
+// clang-format on
 
 #define WINVER 0x0400
 #define _WIN32_WINNT 0x0400
@@ -7,8 +11,10 @@
 #define WLIST_FREE(ptr) free(ptr)
 #include <winsock2.h>
 #include <windows.h>
+ILFILLSDK
 #include "../Wangreal/include/wtypes.h"
 
+ILNUMSDK_EARLY
 #include <atlbase.h>
 #include <atlapp.h>
 extern WTL::CAppModule _Module;
@@ -19,9 +25,11 @@ extern WTL::CAppModule _Module;
 #include <atlctrlx.h>
 #include "z_ilfill.h"
 ILFILLX1
+ILNUMSDK_ATL
 #include <atlmisc.h>
 #include <atldlgs.h>
 ILFILLX1B
+ILNUMSDK_LATE
 #include <math.h>
 #include <stdexcept>
 ILFILLX2

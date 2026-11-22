@@ -459,10 +459,6 @@ WINOLEAPI  CoGetCallerTID( LPDWORD lpdwTID );
 #endif // DCOM
 
 #if (_WIN32_WINNT >= 0x0501)
-/* #!perl
-    PoundIf("CoRegisterInitializeSpy", "_WIN32_WINNT >= 0x0501");
-    PoundIf("CoRevokeInitializeSpy", "_WIN32_WINNT >= 0x0501");
-*/
 WINOLEAPI  CoRegisterInitializeSpy(IN LPINITIALIZESPY pSpy, OUT ULARGE_INTEGER *puliCookie);
 WINOLEAPI  CoRevokeInitializeSpy(IN ULARGE_INTEGER uliCookie);
 
@@ -782,9 +778,6 @@ typedef enum tagCOWAIT_FLAGS
 /* for flushing OLESCM remote binding handles */
 
 #if  (_WIN32_WINNT >= 0x0501)
-/* #!perl
-    PoundIf("CoInvalidateRemoteMachineBindings", "_WIN32_WINNT >= 0x0501");
-*/
 WINOLEAPI CoInvalidateRemoteMachineBindings(LPOLESTR pszMachineName);
 #endif
 
